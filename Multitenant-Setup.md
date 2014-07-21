@@ -5,7 +5,7 @@ default site. You can change it with the command,
 	bench set-default-site sitename
 
 Port based multitenancy
-=======================
+-----------------------
 
 You can create a new site and make run it on a different port (while the first
 one runs on port 80).
@@ -28,7 +28,7 @@ one runs on port 80).
 
 
 DNS based multitenancy
-======================
+----------------------
 
 You can name your sites as the hostnames that would resolve to it. Thus, all the sites you add to the bench would run on the same port and will be automatically selected based on the hostname. This is enabled by default, you can switch it off using the command,
 
