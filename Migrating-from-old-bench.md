@@ -5,8 +5,8 @@ Migrating from old bench
 
 	```
 	cd ~
-	git clone https://github.com/frappe/bench
-	sudo pip install -e bench
+	git clone https://github.com/frappe/bench-repo
+	sudo pip install -e bench-repo
 	```
 
 * Remove unnessesary files
