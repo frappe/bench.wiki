@@ -20,6 +20,7 @@ Migrating from old bench
 * Setup bench
 
 	```
+	cd ~/frappe-bench
 	bench setup config							# sets up config.json
 	bench setup backups							# sets up auto backup every 6hrs
 	bench setup auto-update						# auto updates bench and your erpnext instance every day at 10AM
