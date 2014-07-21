@@ -25,4 +25,5 @@
 	bench config restart_supervisor_on_update on# restart supervisor automatically after update (if production is setup)
 	```
 
-If all goes well, you should be able to switch to the new bench without any downtime.
+
+If all goes well, you should be able to switch to the new bench without any downtime. No change required in nginx/supervisor config.
