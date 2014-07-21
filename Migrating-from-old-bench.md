@@ -1,6 +1,3 @@
-Migrating from old bench
-========================
-
 * Install new bench
 
 	```
