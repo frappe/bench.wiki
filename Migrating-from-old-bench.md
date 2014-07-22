@@ -1,3 +1,12 @@
+The following steps will convert your existing old bench (assumed ~/frappe-bench) to the new bench.
+
+* Backup!
+
+	```
+	cd ~
+	cp -r frappe-bench frappe-bench-backup
+	```
+
 * Install new bench
 
 	```
