@@ -2,7 +2,7 @@
 
 	```
 	cd ~
-	git clone https://github.com/frappe/bench-repo
+	git clone https://github.com/frappe/bench bench-repo
 	sudo pip install -e bench-repo
 	```
 
