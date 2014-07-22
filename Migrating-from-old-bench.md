@@ -15,7 +15,7 @@ The following steps will convert your existing old bench (assumed ~/frappe-bench
 	sudo pip install -e bench-repo
 	```
 
-* Remove unnessesary files
+* Remove unnecessary files
 
 	```
 	cd ~/frappe-bench
