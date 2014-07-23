@@ -2,12 +2,12 @@ The following steps will convert your existing old bench (assumed ~/frappe-bench
 
 * Install pip
 
-If you're on CentOS, make sure that you've pip installed. If you installed Python 2.7 from IUS community's repository,
-
-	```
-	yum install python27-setuptools
-	easy_install-2.7 -U pip
-	```
+  If you're on CentOS, make sure that you've pip installed. If you installed Python 2.7 from IUS community's repository (or using the install_centos.sh script from previous bench), run
+	
+  ```
+  yum install python27-setuptools
+  easy_install-2.7 -U pip
+  ```
 
 * Backup!
 
