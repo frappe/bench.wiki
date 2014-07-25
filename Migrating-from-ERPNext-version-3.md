@@ -12,12 +12,7 @@ Add MariaDB repository form [here](https://downloads.mariadb.org/mariadb/reposit
 
 ### For Debian, Ubuntu, and Elementary OS
 
-Add MariaDB repository form [here](https://downloads.mariadb.org/mariadb/repositories/)
-
-	service mysql stop
-	sudo apt-get install mariadb-server mariadb-common libmariadbclient-dev
-	service mysql start
-	mysql_upgrade
+	sudo apt-get install redis-server
 
 Install other requirements
 --------------------------
