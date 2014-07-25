@@ -1,3 +1,50 @@
+Upgrade to MariaDB and install other requirements
+-------------------------------------------------
+
+### For CentOS 
+
+Add MariaDB repository form [here](https://downloads.mariadb.org/mariadb/repositories/)
+
+	service mysql stop
+	yum install -y MariaDB-server MariaDB-client MariaDB-compat MariaDB-devel redis
+	service mysql start
+	mysql_upgrade
+
+### For Debian, Ubuntu, and Elementary OS
+
+Add MariaDB repository form [here](https://downloads.mariadb.org/mariadb/repositories/)
+
+	service mysql stop
+	sudo apt-get install mariadb-server mariadb-common libmariadbclient-dev
+	service mysql start
+	mysql_upgrade
+
+Install other requirements
+--------------------------
+
+### For CentOS 
+	
+Add IUS repository
+
+Here $VER is 5 or 6 as per your CentOS version and $ARCH is i386 or x86\_64
+depending on the architecture of your CPU (i386 for 32bit and x86\_64 is for 64bit)
+
+	wget http://dl.iuscommunity.org/pub/ius/stable/CentOS/$VER/$ARCH/epel-release-6-5.noarch.rpm
+	wget http://dl.iuscommunity.org/pub/ius/stable/CentOS/$VER/$ARCH/ius-release-1.0-11.ius.centos6.noarch.rpm
+	rpm -Uvh epel-release-6-5.noarch.rpm
+	rpm -Uvh ius-release-1.0-11.ius.centos6.noarch.rpm
+	yum install -y libXrender libXext redis
+
+### For Debian, Ubuntu, and Elementary OS
+
+Add MariaDB repository form [here](https://downloads.mariadb.org/mariadb/repositories/)
+
+	service mysql stop
+	sudo apt-get install mariadb-server mariadb-common libmariadbclient-dev
+	service mysql start
+	mysql_upgrade
+
+
 Install bench
 -------------
 
@@ -20,14 +67,13 @@ Setup ERPNext on the new bench
 Migrate you site to the new bench
 ---------------------------------
 
-	```
 	bench migrate-3to4 /path/to/old/erpnext/folder
-	```
+
 Continue with production deployment
 -----------------------------------
 
-If you're setting up the site for production, follow the new (production
-deployment instructions)[https://github.com/frappe/bench#production-deployment].
+If you're setting up the site for production, follow the new [production
+deployment instructions](https://github.com/frappe/bench#production-deployment).
 Also, the production settings document instructed to replace nginx.conf. You
 should replace it again with the following content before continuing.
 
