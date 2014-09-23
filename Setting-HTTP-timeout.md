@@ -5,6 +5,7 @@ Update bench config
 	bench setup nginx
 
 Restart services (as root)
+
 	supervisorctl reload
 	service nginx reload
 
