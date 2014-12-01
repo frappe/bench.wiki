@@ -25,7 +25,7 @@ one runs on port 80).
 
 * Reload nginx
 
-	`sudo nginx reload`
+	`sudo service nginx reload`
 
 
 DNS based multitenancy
@@ -47,4 +47,4 @@ To make a new site under DNS based multitenancy, perform the following steps.
 
 * Reload nginx
 
-	`sudo nginx reload`
+	`sudo service nginx reload`
