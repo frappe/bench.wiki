@@ -1,6 +1,6 @@
 Update bench config
 
-	bench config http-timeout <integer>
+	bench config http_timeout <integer>
 	bench setup supervisor
 	bench setup nginx
 
