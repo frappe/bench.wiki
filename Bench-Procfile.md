@@ -21,12 +21,12 @@ Optionally if you are developing for frappe you can add:
 ```
 web: bench --site test.erpnext.com serve --port 8001
 redis_async_broker: redis-server config/redis_async_broker.conf
-socketio: ./node_modules/.bin/nodemon apps/frappe/socketio.js
+socketio: node apps/frappe/socketio.js
 workerbeat: sh -c 'cd sites && exec ../env/bin/python -m frappe.celery_app beat -s scheduler.schedule'
 worker: sh -c 'cd sites && exec ../env/bin/python -m frappe.celery_app worker'
 redis_cache: redis-server config/redis_cache.conf
 redis: redis-server
-watch: bench watch
+- watch: bench watch
 ```
 
 > Note: updated for version 6
