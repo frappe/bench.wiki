@@ -1,41 +1,55 @@
 ### Pre-requisite
 I started from a plain F22 iso downloaded by the Fedora site.
 
-`sudo dnf install mariadb mariadb-server mariadb-devel python-setuptools nginx zlib-devel bzip2-devel openssl-devel postfix python-devel python-pip libxml2 libxml2-devel libxslt libxslt-devel redis libXrender libXext supervisor cronie which xorg-x11-fonts-75dpi xorg-x11-fonts-Type1`
+```
+sudo dnf install mariadb mariadb-server mariadb-devel python-setuptools nginx zlib-devel bzip2-devel openssl-devel postfix python-devel python-pip libxml2 libxml2-devel libxslt libxslt-devel redis libXrender libXext supervisor cronie which xorg-x11-fonts-75dpi xorg-x11-fonts-Type1
+```
 
 ### Start and enable redis
 
-`sudo systemctl start redis.service `
-`sudo systemctl enable redis.service`
+```
+sudo systemctl start redis.service
+sudo systemctl enable redis.service
+```
 
 ### Configure MariaDB
 **Create the user:**
-`mysqladmin -u root password ROOTPASSWORD`
+```
+mysqladmin -u root password ROOTPASSWORD
+```
 
 **Add the following preferences in /etc/my.cnf**
-`[mysqld]`
-`innodb-file-format=barracuda`
-`innodb-file-per-table=1`
-`innodb-large-prefix=1`
-`character-set-client-handshake = FALSE`
-`character-set-server = utf8mb4`
-`collation-server = utf8mb4_unicode_ci`
+```
+[mysqld]
+innodb-file-format=barracuda
+innodb-file-per-table=1
+innodb-large-prefix=1
+character-set-client-handshake = FALSE
+character-set-server = utf8mb4
+collation-server = utf8mb4_unicode_ci
 
-`[mysql]`
-`default-character-set = utf8mb4`
+[mysql]
+default-character-set = utf8mb4
+```
 
 **Start and enable the auto-start:**
-`sudo systemctl start mariadb.service `
-`sudo systemctl enable mariadb.service`
+```
+sudo systemctl start mariadb.service 
+sudo systemctl enable mariadb.service
+```
 
 ### Installing Bench
 **Install bench as a non root user:**
-`git clone https://github.com/frappe/bench bench-repo`
-`sudo pip install -e bench-repo`
+```
+git clone https://github.com/frappe/bench bench-repo
+sudo pip install -e bench-repo
+```
 
 ### Installing ERPNext
 **Enter in the Frappe dir**
-`cd frappe-bench`
-`bench get-app erpnext https://github.com/frappe/erpnext         # Add ERPNext to your bench apps`
-`bench new-site site1.local                      # Create a new site`
-`bench install-app erpnext                       # Install ERPNext for the site`
+```
+cd frappe-bench
+bench get-app erpnext https://github.com/frappe/erpnext         # Add ERPNext to your bench apps
+bench new-site site1.local                      # Create a new site
+bench install-app erpnext                       # Install ERPNext for the site
+```
