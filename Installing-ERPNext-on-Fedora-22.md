@@ -1,9 +1,11 @@
 ### Pre-requisite
 I started from a plain F22 iso downloaded by the Fedora site.
+_Tested on Bench v5 (Aug 2nd 2015)_
 
 ```
 sudo dnf install mariadb mariadb-server mariadb-devel python-setuptools nginx zlib-devel bzip2-devel openssl-devel postfix python-devel python-pip libxml2 libxml2-devel libxslt libxslt-devel redis libXrender libXext supervisor cronie which xorg-x11-fonts-75dpi xorg-x11-fonts-Type1
 ```
+_User Note: in order to comply Bench v6 requirements you have to add `node` to the previous list_
 
 ### Start and enable redis
 
