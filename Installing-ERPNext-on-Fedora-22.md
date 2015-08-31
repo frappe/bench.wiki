@@ -1,3 +1,5 @@
+**This guide is aimed to provide installation instruction for a development enviroment**
+
 ### Pre-requisite
 I started from a plain F22 iso downloaded by the Fedora site.
 _Tested on Bench v5 (Aug 2nd 2015)_
@@ -55,3 +57,25 @@ bench get-app erpnext https://github.com/frappe/erpnext         # Add ERPNext to
 bench new-site site1.local                      # Create a new site
 bench install-app erpnext                       # Install ERPNext for the site
 ```
+
+### Upgrade
+New prerequisite nodejs and npm (introduced in bench v6):
+```
+sudo dnf install nodejs npm
+```
+Issue the following commands:
+```
+cd frappe-bench
+bench update --upgrade
+bench update 
+bench setup socketio
+bench setup redis-async-broker
+bench setup redis-cache
+```
+
+### Start ERP Next
+```
+bench start
+```
+
+
