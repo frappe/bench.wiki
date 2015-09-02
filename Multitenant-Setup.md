@@ -31,9 +31,7 @@ one runs on port 80).
 DNS based multitenancy
 ----------------------
 
-You can name your sites as the hostnames that would resolve to it. Thus, all the sites you add to the bench would run on the same port and will be automatically selected based on the hostname. This is enabled by default, you can switch it off using the command,
-
-	bench config dns_multitenant off
+You can name your sites as the hostnames that would resolve to it. Thus, all the sites you add to the bench would run on the same port and will be automatically selected based on the hostname.
 
 To make a new site under DNS based multitenancy, perform the following steps.
 
@@ -48,3 +46,8 @@ To make a new site under DNS based multitenancy, perform the following steps.
 * Reload nginx
 
 	`sudo service nginx reload`
+
+DNS based multitenancy mode is enabled by default, you can switch it off using the command,
+```
+	bench config dns_multitenant off
+```
