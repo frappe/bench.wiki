@@ -52,6 +52,7 @@ sudo pip install -e bench-repo
 ### Installing ERPNext
 **Enter in the Frappe dir**
 ```
+bench init frappe-bench
 cd frappe-bench
 bench get-app erpnext https://github.com/frappe/erpnext         # Add ERPNext to your bench apps
 bench new-site site1.local                      # Create a new site
