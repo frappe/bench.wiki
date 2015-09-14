@@ -60,6 +60,7 @@ Setup ERPNext on the new bench
 	cd apps/frappe && git fetch upstream && git checkout v4.x.x
 	cd apps/erpnext && git fetch upstream && git checkout v4.x.x
 	cd apps && ../env/bin/pip install -e frappe --upgrade --no-deps --force-reinstall
+	cd ~/frappe-bench && ./env/bin/pip install -r apps/frappe/requirements.txt
 
 Migrate you site to the new bench
 ---------------------------------
