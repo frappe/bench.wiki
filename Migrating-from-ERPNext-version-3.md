@@ -46,6 +46,8 @@ Install bench
 	cd /home/erpnext
 	git clone https://github.com/frappe/bench bench-repo
 	sudo pip install -e bench-repo
+	cd bench-repo
+	git checkout v5.x.x
 
 Setup ERPNext on the new bench
 ------------------------------
@@ -62,6 +64,14 @@ Migrate you site to the new bench
 ---------------------------------
 
 	bench migrate-3to4 /path/to/old/erpnext/folder
+	
+Upgrade to v6
+-------------
+
+	cd ~/bench-repo
+	git checkout master
+	cd ~/frappe-bench
+	bench switch-to-master --upgrade
 
 Continue with production deployment
 -----------------------------------
