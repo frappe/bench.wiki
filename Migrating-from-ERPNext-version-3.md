@@ -95,8 +95,19 @@ Upgrade to v6
 	cd ~/frappe-bench
 	bench switch-to-master --upgrade
 
+	bench setup procfile
+	bench setup socketio
+	bench setup redis-async-broker
+	bench setup redis-cache
+
+
+> If you are on ubuntu and face errors related to redis-cache, do the following:
+> `vim config/redis.conf`
+> remove the line `save ""`
+
 Continue with production deployment
 -----------------------------------
 
 If you're setting up the site for production, follow the new [production
 deployment instructions](https://github.com/frappe/bench#production-deployment).
+
