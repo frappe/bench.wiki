@@ -67,6 +67,8 @@ Migrate you site to the new bench
 
 	cd ~/frappe-bench
 	bench migrate-3to4 /path/to/old/erpnext/folder
+
+> If you get stuck in one of the patches and want to continue after fixing, run `bench frappe --latest {sitename}`
 	
 Upgrade to v6
 -------------
