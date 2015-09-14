@@ -59,10 +59,12 @@ Setup ERPNext on the new bench
 	bench get-app shopping_cart https://github.com/frappe/shopping-cart	# Add Shopping cart to your bench apps
 	cd apps/frappe && git fetch upstream && git checkout v4.x.x
 	cd apps/erpnext && git fetch upstream && git checkout v4.x.x
+	cd apps && ../env/bin/pip install -e frappe --upgrade --no-deps --force-reinstall
 
 Migrate you site to the new bench
 ---------------------------------
 
+	cd ~/frappe-bench
 	bench migrate-3to4 /path/to/old/erpnext/folder
 	
 Upgrade to v6
