@@ -100,32 +100,3 @@ Continue with production deployment
 
 If you're setting up the site for production, follow the new [production
 deployment instructions](https://github.com/frappe/bench#production-deployment).
-Also, the production settings document instructed to replace nginx.conf. You
-should replace it again with the following content before continuing.
-
-	worker_processes 1;
-
-	user www-data www-data;
-	pid /var/run/nginx.pid;
-	error_log /tmp/nginx.error.log;
-
-	events {
-		worker_connections 1024;
-		accept_mutex off;
-	}
-
-
-	http {
-		include mime.types;
-
-		default_type application/octet-stream;
-		access_log /tmp/nginx.access.log combined;
-		sendfile on;
-		types_hash_max_size 2048;
-
-		upstream erpnext {
-			server 127.0.0.1:8000 fail_timeout=0;
-		}
-
-		include /etc/nginx/conf.d/*.conf
-	}
