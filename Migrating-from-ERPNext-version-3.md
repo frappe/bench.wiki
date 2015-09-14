@@ -62,7 +62,7 @@ Setup ERPNext on the new bench
 	cd apps && ../env/bin/pip install -e frappe --upgrade --no-deps --force-reinstall
 	cd ~/frappe-bench && ./env/bin/pip install -r apps/frappe/requirements.txt
 
-Migrate you site to the new bench
+Migrate your site to the new bench
 ---------------------------------
 
 	cd ~/frappe-bench
