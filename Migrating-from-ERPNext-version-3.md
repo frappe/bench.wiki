@@ -73,6 +73,23 @@ Migrate you site to the new bench
 Upgrade to v6
 -------------
 
+	cd /etc/mysql/conf.d (or equivalent for your OS) && sudo vim frappe.cnf
+
+	Paste the following:
+	--------------------
+	[mysqld]
+	innodb-file-format=barracuda
+	innodb-file-per-table=1
+	innodb-large-prefix=1
+	character-set-client-handshake = FALSE
+	character-set-server = utf8mb4
+	collation-server = utf8mb4_unicode_ci
+	
+	[mysql]
+	default-character-set = utf8mb4
+	--------------------
+	service mysql restart (or equivalent for your OS)
+
 	cd ~/bench-repo
 	git checkout master
 	cd ~/frappe-bench
