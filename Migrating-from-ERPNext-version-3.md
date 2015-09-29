@@ -102,7 +102,7 @@ Upgrade to v6
 
 
 > If you are on ubuntu and face errors related to redis-cache, do the following:
-> `vim config/redis.conf`
+> `vim config/redis_cache.conf`
 > remove the line `save ""`
 
 Continue with production deployment
