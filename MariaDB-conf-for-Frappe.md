@@ -1,3 +1,5 @@
+Create a file `/etc/my.cnf.d/frappe.cnf` and add
+
 ```
 [mysqld]
 innodb-file-format=barracuda
@@ -10,3 +12,5 @@ collation-server = utf8mb4_unicode_ci
 [mysql]
 default-character-set = utf8mb4
 ```
+
+Restart MariaDB
