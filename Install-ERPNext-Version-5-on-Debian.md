@@ -23,6 +23,8 @@ exit
 sudo aptitude update
 sudo aptitude upgrade
 sudo aptitude install python2.7 mariadb-server libmariadbclient-dev python-mysqldb redis-server memcached git python-pip python-dev wkhtmltopdf libjpeg-dev npm
+
+npm -g install npm
 ```
 
 ##### Install `bench`
