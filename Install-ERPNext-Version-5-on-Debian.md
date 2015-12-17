@@ -104,6 +104,17 @@ bench new-site erp.example.com
 bench install-app erpnext                       # Install ERPNext for the site
 ```
 
+##### Allow remote access
+By default this setup allows access only on localhost:8000. To allow remote access (i.e., setting up a headless machine) you need to edit frappe-bench/config/supervisor.conf and modify
+```
+command=/home/erpnext/frappe-bench/env/bin/gunicorn -b 127.0.0.1:8000 -w 2 -t 120 frappe.app:application
+```
+with
+```
+command=/home/erpnext/frappe-bench/env/bin/gunicorn -b x.x.x.x:8000 -w 2 -t 120 frappe.app:application
+```
+being x.x.x.x your preferred netmask, or 0.0.0.0 for unrestricted access. Of course, you can also adjust the port to your needs.
+
 ## Deployment
 
 [https://github.com/frappe/bench#production-deployment](https://github.com/frappe/bench#production-deployment)
