@@ -54,6 +54,13 @@ sudo pip -q install https://github.com/frappe/MySQLdb1/archive/MySQLdb-1.2.5-pat
 
 ##### Make a new bench
 
+NOTE: On Debian systems the original "/usr/bin/node" executable has been renamed to "/usr/bin/nodejs". You may need to check if the original executable exists and create a temporary hack otherwise:
+
+```
+sudo ln -s /usr/bin/nodejs /usr/local/bin/node
+```
+
+Once you have a "node" executable you may continue installing ERPNExt:
 ```
 bench init frappe-bench
 cd frappe-bench
