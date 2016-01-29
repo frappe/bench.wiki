@@ -1,8 +1,8 @@
 ## Install pre-requisites
 
 ```
-$ pacman -Syu
-$ pacman -S mariadb redis python2 wkhtmltopdf git
+$ sudo pacman -Syu
+$ sudo pacman -S mariadb redis python2 wkhtmltopdf git
 ```
 
 **Setup MariaDB**
@@ -10,7 +10,7 @@ $ pacman -S mariadb redis python2 wkhtmltopdf git
 https://wiki.archlinux.org/index.php/MySQL#Installation
 
 ```
-$ edit /etc/mysql/my.cnf
+$ sudo edit /etc/mysql/my.cnf
 
   [mysqld]
   innodb-file-format=barracuda
