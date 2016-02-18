@@ -3,7 +3,7 @@ the [production deployment steps](https://github.com/frappe/bench#production-dep
 site (and more). Your first site is automatically set as default site. You can
 change it with the command,
 	
-	bench set-default-site sitename
+	bench use sitename
 
 Port based multitenancy
 -----------------------
