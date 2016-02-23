@@ -61,10 +61,10 @@ Restart the nginx server
 
 ### Auto renewal (experimental)
 
-Login as root, run `crontab -e` and enter:
+Login as root or a user with superuser privileges, run `crontab -e` and enter:
 
 ```
 # renew letsencrypt certificates on 1st monday of every month and get an email if it gets executed
 MAILTO="mail@example.com"
-0 0 1-7 * * [ "$(date '+\%a')" = "Mon" ] && service nginx stop && /opt/letsencrypt/letsencrypt-auto renew && service nginx start
+0 0 1-7 * * [ "$(date '+\%a')" = "Mon" ] && sudo service nginx stop && /opt/letsencrypt/letsencrypt-auto renew && sudo service nginx start
 ```
