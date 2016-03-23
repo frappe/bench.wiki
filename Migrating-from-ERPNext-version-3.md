@@ -47,7 +47,8 @@ Install bench
 	git clone https://github.com/frappe/bench bench-repo
 	sudo pip install -e bench-repo
 	cd bench-repo
-	git checkout v5.x.x
+        git fetch
+	git checkout tags/v0.93 -b v0.93
 
 Setup ERPNext on the new bench
 ------------------------------
@@ -97,8 +98,7 @@ Upgrade to v6
 
 	bench setup procfile
 	bench setup socketio
-	bench setup redis-async-broker
-	bench setup redis-cache
+	bench setup redis
 
 
 > If you are on ubuntu and face errors related to redis-cache, do the following:
@@ -110,4 +110,3 @@ Continue with production deployment
 
 If you're setting up the site for production, follow the new [production
 deployment instructions](https://github.com/frappe/bench#production-deployment).
-
