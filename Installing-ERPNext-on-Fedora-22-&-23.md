@@ -3,7 +3,14 @@
 ### Pre-requisite
 I started from a plain F22 iso downloaded by the Fedora site.
 _Tested on Bench v5 (Aug 2nd 2015)_
+
+Tested with Fedora 23 x64 (4.2.3-300.fc23.x86_64).
 _Tested on Bench v6 (Apr 12th 2016)_
+
+**Update OS**
+```
+dnf update && dnf upgrade
+```
 
 **Create User** (any username of your choice)
 ```
@@ -71,6 +78,11 @@ bench new-site site1.local                      # Create a new site
 bench install-app erpnext                       # Install ERPNext for the site
 ```
 
+### Start ERP Next
+```
+bench start
+```
+
 ### Upgrade
 New prerequisite nodejs and npm (introduced in bench v6):
 ```
@@ -84,9 +96,4 @@ bench update
 bench setup socketio
 bench setup redis-async-broker
 bench setup redis-cache
-```
-
-### Start ERP Next
-```
-bench start
 ```
