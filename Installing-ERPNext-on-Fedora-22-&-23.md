@@ -36,6 +36,24 @@ sudo systemctl enable redis.service
 ```
 
 ### Configure MariaDB
+**Start MariaDB Server**
+```
+systemctl start mariadb.service
+systemctl enable mariadb.service
+```
+**MariaDB Secure Setup**
+```
+mysql_secure_installation
+Enter current password for root (enter for none): (Press Enter)
+Set root password? [Y/n] Y
+New password: 
+Re-enter new password: 
+Remove anonymous users? [Y/n] Y
+Disallow root login remotely? [Y/n] Y
+Remove test database and access to it? [Y/n] Y
+Reload privilege tables now? [Y/n] Y
+```
+
 **Create the user:**
 ```
 mysqladmin -u root password ROOTPASSWORD
