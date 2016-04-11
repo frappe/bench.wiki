@@ -25,7 +25,7 @@ gpasswd wheel -a frappe
 
 **Install Dependent Packages**
 ```
-sudo dnf install mariadb mariadb-server mariadb-devel python-setuptools nginx zlib-devel bzip2-devel openssl-devel postfix python-devel python-pip libxml2 libxml2-devel libxslt libxslt-devel redis libXrender libXext supervisor cronie which xorg-x11-fonts-75dpi xorg-x11-fonts-Type1 libjpeg-devel redhat-rpm-config python-crypto nodejs npm
+sudo dnf install mariadb mariadb-server mariadb-devel python-setuptools nginx zlib-devel bzip2-devel openssl-devel postfix python-devel python-pip libxml2 libxml2-devel libxslt libxslt-devel redis libXrender libXext supervisor cronie which xorg-x11-fonts-75dpi xorg-x11-fonts-Type1 libjpeg-devel redhat-rpm-config python-crypto nodejs npm git
 ```
 
 ### Start and enable redis
@@ -67,9 +67,10 @@ collation-server = utf8mb4_unicode_ci
 [mysql]
 default-character-set = utf8mb4
 ```
+Restart MariaDB Server using `systemctl restart mariadb.service` and check if after updating above config MariaDB Server started successfully `systemctl status mariadb.service`
 
 ### Installing Bench
-**Install bench as a non root user:**
+**Install bench as a non-root user:** (created during pre-requisite steps)
 ```
 git clone https://github.com/frappe/bench bench-repo
 sudo pip install -e bench-repo
