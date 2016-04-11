@@ -1,13 +1,25 @@
-**This guide is aimed to provide installation instruction for a development enviroment**
+**This guide is aimed to provide installation instruction for a development environment**
 
 ### Pre-requisite
 I started from a plain F22 iso downloaded by the Fedora site.
 _Tested on Bench v5 (Aug 2nd 2015)_
+_Tested on Bench v6 (Apr 12th 2016)_
 
+**Create User** (any username of your choice)
 ```
-sudo dnf install mariadb mariadb-server mariadb-devel python-setuptools nginx zlib-devel bzip2-devel openssl-devel postfix python-devel python-pip libxml2 libxml2-devel libxslt libxslt-devel redis libXrender libXext supervisor cronie which xorg-x11-fonts-75dpi xorg-x11-fonts-Type1
+adduser frappe
+passwd frappe
 ```
-_User Note: in order to comply Bench v6 requirements you have to add `node` to the previous list_
+
+**Add user to sudo/wheel group**
+```
+gpasswd wheel -a frappe
+```
+
+**Install Dependent Packages**
+```
+sudo dnf install mariadb mariadb-server mariadb-devel python-setuptools nginx zlib-devel bzip2-devel openssl-devel postfix python-devel python-pip libxml2 libxml2-devel libxslt libxslt-devel redis libXrender libXext supervisor cronie which xorg-x11-fonts-75dpi xorg-x11-fonts-Type1 libjpeg-devel redhat-rpm-config python-crypto nodejs npm
+```
 
 ### Start and enable redis
 
@@ -78,5 +90,3 @@ bench setup redis-cache
 ```
 bench start
 ```
-
-
