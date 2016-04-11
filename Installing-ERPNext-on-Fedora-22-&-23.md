@@ -54,11 +54,6 @@ Remove test database and access to it? [Y/n] Y
 Reload privilege tables now? [Y/n] Y
 ```
 
-**Create the user:**
-```
-mysqladmin -u root password ROOTPASSWORD
-```
-
 **Add the following preferences in /etc/my.cnf**
 ```
 [mysqld]
@@ -71,12 +66,6 @@ collation-server = utf8mb4_unicode_ci
 
 [mysql]
 default-character-set = utf8mb4
-```
-
-**Start and enable the auto-start:**
-```
-sudo systemctl start mariadb.service 
-sudo systemctl enable mariadb.service
 ```
 
 ### Installing Bench
