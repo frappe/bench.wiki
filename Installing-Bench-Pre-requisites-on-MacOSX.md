@@ -1,3 +1,9 @@
+If you are trying to set up a development environment for Frappe, please consider reading this tutorial: https://github.com/frappe/bench/wiki/Turning-a-Mac-into-a-Frappe-Framework-Developer-Machine
+
+
+***
+
+
 #### Install pre-requisites on OSX
 
 For installing MariaDB on OSX, use:
