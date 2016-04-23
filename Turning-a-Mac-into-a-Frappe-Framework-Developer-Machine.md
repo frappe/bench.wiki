@@ -69,6 +69,7 @@ then find the line  `plugins` (probably around 52) and change it to `plugins=(gi
 
 12. Install ipython
 `pip install ipython`
+to do magical things like running "ls" from within python.
 
 13. Update pip for python 2.7 and 3
 `pip install --upgrade pip`
