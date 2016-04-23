@@ -2,8 +2,6 @@ This short instruction explains how to get your Mac OS X machine to be a develop
 
 Attention, this gives you more control about what is happening but is harder than the installer. However this is setting up a development framework rather than a quick test of frappe framework. So if you want to try out ERPNext development maybe consider the vagrantfile or the automated setup, if you want a real development machine, consider this tutorial. You are highly recommended to start with a fresh machine here unless you are a mac wizz in which case you won't need this instruction to begin with.
 
-Thanks to @kickapoo for providing a lot of the instructions here on how to do things right and thanks to @anand for helping figure out how to install master branch rather than develop branch in order to develop on the latest stable release.   
-
 # Prerequisites and Things a Developer Machine should have
 
 **XCode**
