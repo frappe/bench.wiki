@@ -80,6 +80,11 @@ Go to Atom -> Preferences -> Install and install `emmet`
 Why? https://www.youtube.com/watch?v=Ufg7OKimjfM
 Also consider adding the plugin `terminal plus` and enjoy turning atom into an IDE.
 
+14. Cleaning up brew and brew cask
+`brew cleanup --force`
+`brew cask cleanup`
+this will clean up caches and free a lot of space
+
 ## Setting up Frappe Bench
 
 1) Set up your development folder, typically in your user folder and clone the bench-repo into it
