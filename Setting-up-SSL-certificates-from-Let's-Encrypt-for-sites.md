@@ -35,7 +35,7 @@ After obtaining the cert, you will have the following PEM-encoded files:
 * **fullchain.pem**: cert.pem and chain.pem combined
 * **privkey.pem**: Your certificate's private key
 
-These certificates are stored under `/etc/certbot/live/example.com` folder
+These certificates are stored under `/etc/letsencrypt/live/example.com` folder
 
 ### Configure the certificates for your site(s)
 
@@ -45,8 +45,8 @@ Go to your erpnext sites site_config.json
 
 Add the following two lines to your site_config.json
 
-    "ssl_certificate": "/etc/certbot/live/example.com/fullchain.pem",
-    "ssl_certificate_key": "/etc/certbot/live/example.com/privkey.pem"
+    "ssl_certificate": "/etc/letsencrypt/live/example.com/fullchain.pem",
+    "ssl_certificate_key": "/etc/letsencrypt/live/example.com/privkey.pem"
 
 
 Regenerate the nginx configuration
