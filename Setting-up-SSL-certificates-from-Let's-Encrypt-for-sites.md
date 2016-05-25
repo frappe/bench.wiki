@@ -1,6 +1,6 @@
 ### Clone the letsencrypt repo from GitHub
 
-    $ sudo git clone https://github.com/letsencrypt/letsencrypt /opt/letsencrypt
+    $ sudo git clone https://github.com/certbot/certbot /opt/certbot
 
 ### Stop nginx service
 
@@ -8,9 +8,9 @@
 
 ### Run Let's Encrypt
 
-    $ cd /opt/letsencrypt
+    $ cd /opt/certbot
 
-    $ ./letsencrypt-auto certonly --standalone
+    $ ./certbot-auto certonly --standalone
 
 After letsencrypt initializes, you will be prompted for some information. This exact prompts may vary depending on if you've used Let's Encrypt before, but we'll step you through the first time.
 
@@ -35,7 +35,7 @@ After obtaining the cert, you will have the following PEM-encoded files:
 * **fullchain.pem**: cert.pem and chain.pem combined
 * **privkey.pem**: Your certificate's private key
 
-These certificates are stored under `/etc/letsencrypt/live/example.com` folder
+These certificates are stored under `/etc/certbot/live/example.com` folder
 
 ### Configure the certificates for your site(s)
 
@@ -45,8 +45,8 @@ Go to your erpnext sites site_config.json
 
 Add the following two lines to your site_config.json
 
-    "ssl_certificate": "/etc/letsencrypt/live/example.com/fullchain.pem",
-    "ssl_certificate_key": "/etc/letsencrypt/live/example.com/privkey.pem"
+    "ssl_certificate": "/etc/certbot/live/example.com/fullchain.pem",
+    "ssl_certificate_key": "/etc/certbot/live/example.com/privkey.pem"
 
 
 Regenerate the nginx configuration
@@ -66,5 +66,5 @@ Login as root or a user with superuser privileges, run `crontab -e` and enter:
 ```
 # renew letsencrypt certificates on 1st monday of every month and get an email if it gets executed
 MAILTO="mail@example.com"
-0 0 1-7 * * [ "$(date '+\%a')" = "Mon" ] && sudo service nginx stop && /opt/letsencrypt/letsencrypt-auto renew && sudo service nginx start
+0 0 1-7 * * [ "$(date '+\%a')" = "Mon" ] && sudo service nginx stop && /opt/certbot/certbot-auto renew && sudo service nginx start
 ```
