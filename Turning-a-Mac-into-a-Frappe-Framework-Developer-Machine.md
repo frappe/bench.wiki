@@ -1,4 +1,4 @@
-This short instruction explains how to get your Mac OS X machine to be a development platform for Frappe and ERPNext as well as showing how to install Frappe in Developer Mode based on Master branch on Mac OS X without the beta installer. 
+This short instruction explains how to get your Mac OS X machine to be a development platform for Frappe and ERPNext as well as showing how to install Frappe in Developer Mode without the beta installer. 
 
 Attention, this gives you more control about what is happening but is harder than the installer. However this is setting up a development framework rather than a quick test of frappe framework. So if you want to try out ERPNext development maybe consider the vagrantfile or the automated setup, if you want a real development machine, consider this tutorial. You are highly recommended to start with a fresh machine here unless you are a mac wizz in which case you won't need this instruction to begin with.
 
@@ -30,50 +30,46 @@ Copy Paste to terminal:
 **Everything Else**
 
 1. iTerm2 (an better terminal)
- `brew cask install iterm2`
+> `brew cask install iterm2`
 
 2. Atom (Github free editor)
- `brew cask install atom`
+> `brew cask install atom`
 
 3. ZSH (an better bash)
- `sh -c "$(curl -fsSL https://raw.githubusercontent.com/robbyrussell/oh-my-zsh/master/tools/install.sh)"`
+> `sh -c "$(curl -fsSL https://raw.githubusercontent.com/robbyrussell/oh-my-zsh/master/tools/install.sh)"`
 
 4. Install python (via brew will update the allready installed python to brew links)
- `brew install python`
- `brew install python3`
+> `brew install python`
 
 5. GIT 
- `brew install git`
+> `brew install git`
 
 6. node.js (will give you access to npm)
- `brew install node`
- `brew install npm`
-(installing `npm` will probably already have been done by installing `node`)
+> `brew install node`
 
 7. redis
-  `brew install redis`
+> `brew install redis`
 
 8. Mariadb
- `brew install mariadb`
+> `brew install mariadb`
 Please run `mysql_secure_installation` right after to secure and set root password (mandatory)
 
 9. Wkhtmltopdf
-`brew cask install Caskroom/cask/wkhtmltopdf`
+> `brew cask install Caskroom/cask/wkhtmltopdf` 
 
 10. Installing Virtualenvwrapper
- `pip install virtualenvwrapper`
+> `pip install virtualenvwrapper`
 
 11. Adding virtualenvwrapper to your ~/.zshrc ZSH config
-`atom ~/.zshrc``
-then find the line  `plugins` (probably around 52) and change it to `plugins=(git virtualenvwrapper)`
+> `atom ~/.zshrc`
+then find the line `plugins` (probably around 52) and change it to `plugins=(git virtualenvwrapper)`
 
 12. Install ipython
-`pip install ipython`
+> `pip install ipython`
 to do magical things like running "ls" from within python.
 
-13. Update pip for python 2.7 and 3
-`pip install --upgrade pip`
-`pip3 install --upgrade pip`
+13. Update pip for python 2.7
+> `pip install --upgrade pip`
 
 14. Install `emmet` and `terminal plus` packages in atom
 Go to Atom -> Preferences -> Install and install `emmet`
@@ -81,8 +77,8 @@ Why? https://www.youtube.com/watch?v=Ufg7OKimjfM
 Also consider adding the plugin `terminal plus` and enjoy turning atom into an IDE.
 
 14. Cleaning up brew and brew cask
-`brew cleanup --force`
-`brew cask cleanup`
+> `brew cleanup --force`
+> `brew cask cleanup`
 this will clean up caches and free a lot of space
 
 ## Setting up Frappe Bench
