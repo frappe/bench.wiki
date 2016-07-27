@@ -6,7 +6,7 @@ bench init release-bench --frappe-path git@github.com:frappe/frappe.git
 ```
 bench get-app erpnext git@github.com:frappe/erpnext.git
 ```
-* Configure as release bench. Add this to the `config.json`
+* Configure as release bench. Add this to the `common_site_config.json`
 ```
  "release_bench": true,
 ```
