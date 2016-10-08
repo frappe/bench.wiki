@@ -47,7 +47,9 @@ To make a new site under DNS based multitenancy, perform the following steps.
 
 	`sudo service nginx reload`
 
-DNS based multitenancy mode is enabled by default, you can switch it off using the command,
+
+DNS based multitenancy mode is disabled by default, you can switch it on / off using the command,
+
 ```
-	bench config dns_multitenant off
+	bench config dns_multitenant on
 ```
