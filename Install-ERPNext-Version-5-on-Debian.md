@@ -55,7 +55,7 @@ sudo python ez_setup.py
 sudo pip -q install https://github.com/frappe/MySQLdb1/archive/MySQLdb-1.2.5-patched.tar.gz
 ```
 
-## Locale
+##### Locale
 Python gets upset if it can't chatter to the terminal & file system in UTF-8. Setup your locale with UTF8 correctly.
 
 https://perlgeek.de/en/article/set-up-a-clean-utf8-environment
