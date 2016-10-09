@@ -62,7 +62,13 @@ NOTE: On Debian systems the original "/usr/bin/node" executable has been renamed
 sudo update-alternatives --install /usr/bin/node node /usr/bin/nodejs 10
 ```
 
-Once you have a "node" executable you may continue installing ERPNExt:
+bench requires python's MarkupSafe
+
+```
+sudo easy_install MarkupSafe
+```
+
+Now you may continue installing ERPNExt:
 ```
 bench init frappe-bench
 cd frappe-bench
