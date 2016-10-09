@@ -43,6 +43,7 @@ sudo pip install -e bench-repo
 [https://github.com/frappe/bench#setting-up-erpnext](https://github.com/frappe/bench#setting-up-erpnext)
 
 ```
+[BROKEN LINK]
 cd /opt/erpnext5
 wget https://bitbucket.org/pypa/setuptools/raw/bootstrap/ez_setup.py
 sudo python ez_setup.py
@@ -80,7 +81,7 @@ cd frappe-bench
 bench get-app erpnext https://github.com/frappe/erpnext
 ```
 
-##### Update `/etc/mysql/my.cnf`
+##### Add `/etc/mysql/conf.d/erpnext.cnf`
 
 This may be different for you, so follow what is suggested to you
 
