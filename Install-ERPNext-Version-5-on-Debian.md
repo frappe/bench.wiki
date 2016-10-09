@@ -108,7 +108,7 @@ sudo service mysql restart
 
 ```
 bench new-site erp.example.com
-bench install-app erpnext                       # Install ERPNext for the site
+bench --site erp.example.com install-app erpnext                       # Install ERPNext for the site
 ```
 
 ##### Allow remote access
