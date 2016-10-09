@@ -22,7 +22,7 @@ exit
 ```
 sudo aptitude update
 sudo aptitude upgrade
-sudo aptitude install python2.7 mariadb-server libmariadbclient-dev python-mysqldb redis-server memcached git build-essential python-pip python-dev wkhtmltopdf libjpeg-dev npm
+sudo aptitude install python2.7 mariadb-server libmariadbclient-dev python-mysqldb redis-server memcached git build-essential python-pip python-dev libldap2-dev libsasl2-dev wkhtmltopdf libjpeg-dev npm
 
 npm -g install npm
 ```
