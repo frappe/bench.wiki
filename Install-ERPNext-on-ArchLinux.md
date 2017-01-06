@@ -43,4 +43,4 @@ $ bench use site1.local
 $ bench start
 ```
 
-Congrats, now open [http://localhost:8000](http://localhost:800)
+Congrats, now open [http://localhost:8000](http://localhost:8000)
