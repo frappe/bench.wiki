@@ -4,7 +4,7 @@ bench switch-to-develop (Optional : Will change your branches to the "develop" b
 rm config/supervisor.conf
 rm config/nginx.conf
 sudo service nginx stop
-sudo service supervisord stop
+sudo service supervisor stop
 bench setup procfile
 bench start
 ```
