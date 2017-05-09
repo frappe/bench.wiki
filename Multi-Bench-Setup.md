@@ -7,3 +7,5 @@ When you create a new bench, it will automatically use different ports than the 
 The biggest advantage to a multibench setup is that you can have different kinds of setups, i.e Development and Production on the same system. A multi-production / multi-development setup is also fine. 
 
 For production setup you will have to run `bench setup nginx` after creating a new site.
+
+Note: If new site automatically created in primary bench,then remove file name frappe_bench_dir in /etc/.
