@@ -8,4 +8,11 @@ The biggest advantage to a multibench setup is that you can have different kinds
 
 For production setup you will have to run `bench setup nginx` after creating a new site.
 
-Note: If new site automatically created in primary bench,then remove file name frappe_bench_dir in /etc/.
+Note: 
+1) If new site automatically created in primary bench,then remove file name frappe_bench_dir in /etc/.
+2) If server port doesn't changed from 8000, then change it manually in nginx.conf and supervisor.conf
+3) for redis, change redis port in /sites/common_site_config.json and run following command
+   bench setup socketio
+   bench setup redis
+   service nginx reload
+   supervisorctl reload
