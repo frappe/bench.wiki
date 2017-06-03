@@ -4,8 +4,7 @@ To regenerate config files for redis, supervisor, socketio, nginx after version 
 bench setup socketio
 bench setup supervisor
 bench setup nginx
-bench setup redis-cache
-bench setup redis-async-broker
+bench setup redis
 service nginx reload
 supervisorctl reload
 ```
