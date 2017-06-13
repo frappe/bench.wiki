@@ -2,8 +2,10 @@ Assuming that you've already got your first site running and you've performed
 the [production deployment steps](https://github.com/frappe/bench#production-deployment), this section explains how to host your second
 site (and more). Your first site is automatically set as default site. You can
 change it with the command,
-	
-	bench use sitename
+
+```	
+bench use sitename
+```
 
 Port based multitenancy
 -----------------------
@@ -33,6 +35,11 @@ DNS based multitenancy
 
 You can name your sites as the hostnames that would resolve to it. Thus, all the sites you add to the bench would run on the same port and will be automatically selected based on the hostname.
 
+DNS based multitenancy mode is disabled by default, you can switch it on / off using the command,
+
+```
+bench config dns_multitenant on
+```
 To make a new site under DNS based multitenancy, perform the following steps.
 
 * Create a new site
@@ -48,8 +55,4 @@ To make a new site under DNS based multitenancy, perform the following steps.
 	`sudo service nginx reload`
 
 
-DNS based multitenancy mode is disabled by default, you can switch it on / off using the command,
 
-```
-	bench config dns_multitenant on
-```
