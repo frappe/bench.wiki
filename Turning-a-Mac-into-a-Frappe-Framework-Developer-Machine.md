@@ -52,6 +52,8 @@ Copy Paste to terminal:
 
 8. Mariadb
 > `brew install mariadb`
+then start the server before you can secure it:
+> 'brew services start mariadb'
 Please run `mysql_secure_installation` right after to secure and set root password (mandatory)
 
 9. Wkhtmltopdf
