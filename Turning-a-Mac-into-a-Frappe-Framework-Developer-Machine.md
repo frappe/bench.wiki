@@ -52,8 +52,7 @@ Copy Paste to terminal:
 
 8. Mariadb
 > `brew install mariadb`
-then start the server before you can secure it:
-> `brew services start mariadb`
+> `mysql.server start`
 Please run `mysql_secure_installation` right after to secure and set root password (mandatory)
 
 9. Wkhtmltopdf
@@ -90,8 +89,8 @@ this will clean up caches and free a lot of space
 > `cd Dev`  
 > `git clone https://github.com/frappe/bench bench-repo`  
 
-2) Install the bench-repo
-> `sudo pip install -e bench-repo`  
+2) Install the bench-repo:
+> `sudo pip install -e bench-repo`
 
 3) Install the master branch of frappe-bench
 > `bench init frappe-bench --frappe-branch master`  
