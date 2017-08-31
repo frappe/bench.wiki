@@ -54,9 +54,9 @@ Copy Paste to terminal:
 
 **Attention!** Currently ´mysqlclient´ doesn't work with ´MariaDB 10.2.x´ so you will have to install ´MariaDB 10.1.x´ until this is resolved.
 
-> brew install mariadb@10.2
+> brew install mariadb@10.1
 
-> export PATH="/usr/local/opt/mariadb@10.1/bin:$PATH
+> export PATH="/usr/local/opt/mariadb@10.1/bin:$PATH"
 
 If this error is resolved, use 10.2.x instead:
 
