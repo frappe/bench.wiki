@@ -1,10 +1,15 @@
-This short instruction explains how to get your Mac OS X machine to be a development platform for Frappe and ERPNext as well as showing how to install Frappe in Developer Mode without the beta installer. 
+This short instruction explains how to get your Mac OS X machine to be a development platform for Frappe and ERPNext as well as showing how to install Frappe in Developer Mode without the beta installer.
 
 Attention, this gives you more control about what is happening but is harder than the installer. However this is setting up a development framework rather than a quick test of frappe framework. So if you want to try out ERPNext development maybe consider the vagrantfile or the automated setup, if you want a real development machine, consider this tutorial. You are highly recommended to start with a fresh machine here unless you are a mac wizz in which case you won't need this instruction to begin with.
+
+This works best with a clean setup / install.
 
 # Prerequisites and Things a Developer Machine should have
 
 **XCode**
+
+Go to the App Store and install `Xcode` (>5GB file size so this may take a while). Please do not proceed unless you have successfully installed Xcode.
+
 Copy Paste to terminal:
 > `xcode-select --install`
 When that's done agree to the license by opening xcode or by typing
