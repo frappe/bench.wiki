@@ -103,12 +103,12 @@ this will clean up caches and free a lot of space
 2) Install the bench-repo:
 > `sudo pip install -e bench-repo`
 
-3) Install the master branch of frappe-bench
+3) Install the develop branch of frappe-bench
 > `bench init frappe-bench`  
 
-4) Change into the frappe-bench folder and install the master branch of ERPNext
+4) Change into the frappe-bench folder and install the develop branch of ERPNext
 > `cd frappe-bench`  
-> `bench get-app erpnext https://github.com/frappe/erpnext.git --branch master`  
+> `bench get-app erpnext https://github.com/frappe/erpnext.git`  
 
 5) Open my.cnf with Atom and make sure to add the required code
 > `atom /usr/local/etc/my.cnf`  
