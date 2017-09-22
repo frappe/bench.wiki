@@ -60,14 +60,6 @@ After you installed python please add brew's python (not the MacOS native python
 
 8. Mariadb
 
-**Attention!** Currently ´mysqlclient´ doesn't work with ´MariaDB 10.2.x´ so you will have to install ´MariaDB 10.1.x´ until this is resolved.
-
-> brew install mariadb@10.1
-
-> export PATH="/usr/local/opt/mariadb@10.1/bin:$PATH"
-
-If this error is resolved, use 10.2.x instead:
-
 > `brew install mariadb`
 
 > `mysql.server start`
