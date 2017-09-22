@@ -14,6 +14,7 @@ Copy Paste to terminal:
 > `xcode-select --install`
 When that's done agree to the license by opening xcode or by typing
 > `sudo xcodebuild -license`
+In this you need to scroll to the bottom by pushing the space bar and then typing `agree` at the end
 
 **Homebrew** 
 Copy Paste to terminal:
@@ -45,6 +46,8 @@ Copy Paste to terminal:
 
 4. Install python (via brew will update the allready installed python to brew links)
 > `brew install python`
+
+After you installed python please add brew's python (not the MacOS native python) in your zshrc by opening `~/.zshrc` (example: `atom ~/.zshrc`) and adding the line `export PATH="/usr/local/opt/python/libexec/bin:$PATH"`
 
 5. GIT 
 > `brew install git`
@@ -109,7 +112,7 @@ this will clean up caches and free a lot of space
 > `sudo pip install -e bench-repo`
 
 3) Install the master branch of frappe-bench
-> `bench init frappe-bench --frappe-branch master`  
+> `bench init frappe-bench`  
 
 4) Change into the frappe-bench folder and install the master branch of ERPNext
 > `cd frappe-bench`  
