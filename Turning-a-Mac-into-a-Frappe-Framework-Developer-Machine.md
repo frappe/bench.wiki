@@ -22,7 +22,7 @@ Copy Paste to terminal:
 
 Usage:
 >  brew install 'package name'
->  brew list # See all installed pachages
+>  brew list # See all installed packages
 >  brew doctor # Fix things 
 >  brew update # Update, suggestion once a day
  
@@ -35,7 +35,7 @@ Copy Paste to terminal:
 
 **Everything Else**
 
-1. iTerm2 (an better terminal)
+1. iTerm2 (a better terminal)
 > `brew cask install iterm2`
 
 2. Atom (Github free editor)
