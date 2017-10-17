@@ -2,7 +2,7 @@
 
 ```
 # pacman -Syu
-# pacman -S mariadb redis python2-pip wkhtmltopdf git npm
+# pacman -S mariadb redis python2-pip wkhtmltopdf git npm cronie
 ```
 
 **Setup MariaDB**
@@ -34,7 +34,12 @@ Ctrl + X and then Y to save the file.
 **Start services**
 
 ```
-$ sudo systemctl start mysqld redis
+# systemctl start mysqld redis
+```
+
+Note if you don't have cron service enabled you would have to enable it by
+```
+# systemctl enable cronie
 ```
 
 ## Install ERPNext
