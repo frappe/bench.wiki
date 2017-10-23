@@ -15,7 +15,7 @@ For more information - https://wiki.archlinux.org/index.php/MySQL#Installation
 Add the following in mysql configuration located in /etc/mysql/my.conf
 
 ```
-# nano /etc/mysql/my.conf
+# nano /etc/mysql/my.cnf
 ```
 ```
   [mysqld]
