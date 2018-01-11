@@ -2,8 +2,8 @@
 
 ```
 # pacman -Syu
-# pacman -S mariadb redis python2-pip wkhtmltopdf git npm cronie 
-# pacman -S nginx
+# pacman -S mariadb redis python2-pip wkhtmltopdf git npm cronie nginx
+
 ```
 
 **Setup MariaDB**
