@@ -9,7 +9,7 @@
 **Setup MariaDB**
 ```
 # mysql_install_db --user=mysql --basedir=/usr --datadir=/var/lib/mysql
-# systemctl start mysqld
+# systemctl start mariadb
 # mysql_secure_installation
 ```
 For more information - https://wiki.archlinux.org/index.php/MySQL#Installation
