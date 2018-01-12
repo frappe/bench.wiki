@@ -37,6 +37,27 @@ Please use _**Nginx Stable PPA Repositoy**_
 
 Mysql root password request will be pop up during mariadb installation on most linux distros as well as ubuntu, give your own password and do best to remember.
 
+After mariadb installed, edit file **my.cnf** at _/etc/mysql/my.cnf_
+
+`$ sudo nano -w /etc/mysql/my.cnf`
+
+Pasted below configuration below **[mysqld]**
+
+`[mysqld]
+
+innodb-file-format=barracuda
+
+innodb-file-per-table=1
+
+innodb-large-prefix=1
+
+character-set-client-handshake = FALSE
+
+character-set-server = utf8mb4
+
+collation-server = utf8mb4_unicode_ci`
+
+
 * Install wkhtmltopdf
 
 [Follow this nobproof instruction](https://gist.github.com/Rajeshr34/2e9b2438ff142e51c729b4b9b772680a)
