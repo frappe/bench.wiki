@@ -70,6 +70,7 @@ you can use any names dev-bench. prod-bench, fun-bench, test-bench and so on
 `../xx-bench`
 
 `bench get-app erpnext https://github.com/frappe/erpnext`
+
 At this stage bench and erpnext have been installed on your system, next is the real game
 If you see any warning message related to babel preset, execute:
 
