@@ -13,7 +13,9 @@
   * `--no-backup`			  Don't take a backup before update
 * `bench migrate` Will read JSON files and make changes to the database accordingly
 * `bench set-mariadb-host` set mariaDB Host if you install database on different host
+
 ###Config
+
 * `bench config` - Change bench configuration
   * `auto_update [on/off]`                   Enable/Disable auto update for bench
   * `dns_multitenant [on/off]`               Enable/Disable DNS Multitenancy
