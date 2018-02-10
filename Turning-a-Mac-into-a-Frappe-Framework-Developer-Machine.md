@@ -103,7 +103,7 @@ this will clean up caches and free a lot of space
 > `git clone https://github.com/frappe/bench bench-repo`  
 
 2) Install the bench-repo:
-> `sudo pip install -e bench-repo`
+> `pip install -e bench-repo`
 
 3) Install the develop branch of frappe-bench
 > `bench init frappe-bench`  
