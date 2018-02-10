@@ -16,6 +16,8 @@ When that's done agree to the license by opening xcode or by typing
 > `sudo xcodebuild -license`
 In this you need to scroll to the bottom by pushing the space bar and then typing `agree` at the end
 
+If you are getting the error: `error: command line tools are already installed, use "Software Update" to install updates` please run the command `sudo xcode-select --switch /Library/Developer/CommandLineTools`.
+
 **Homebrew** 
 Copy Paste to terminal:
 > `/usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"`
