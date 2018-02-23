@@ -36,7 +36,7 @@ Ctrl + X and then Y to save the file.
 **Start services**
 
 ```
-# systemctl start mysqld redis
+# systemctl start mariadb redis
 ```
 
 Note if you don't have cron service enabled you would have to enable it by
