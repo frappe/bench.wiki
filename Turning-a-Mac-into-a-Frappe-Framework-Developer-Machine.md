@@ -46,10 +46,10 @@ Copy Paste to terminal:
 3. ZSH (an better bash)
 > `sh -c "$(curl -fsSL https://raw.githubusercontent.com/robbyrussell/oh-my-zsh/master/tools/install.sh)"`
 
-4. Install python (via brew will update the allready installed python to brew links)
-> `brew install python`
+4. Install python 2.7 (via brew will update the allready installed python to brew links)
+> `brew install python@2`
 
-After you installed python please add brew's python (not the MacOS native python) in your zshrc by opening `~/.zshrc` (example: `atom ~/.zshrc`) and adding the line `export PATH="/usr/local/opt/python/libexec/bin:$PATH"`
+After you installed python please add brew's python (not the MacOS native python) in your zshrc by opening `~/.zshrc` (example: `atom ~/.zshrc`) and adding the line `export PATH="/usr/local/opt/python@2/libexec/bin:$PATH"`
 
 5. GIT 
 > `brew install git`
