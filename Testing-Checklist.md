@@ -1,0 +1,12 @@
+- [ ] Login
+- [ ] Setup Wizard
+- [ ] Login as User
+- [ ] New Item
+- [ ] Quotation to Invoice
+- [ ] Payment
+- [ ] Payment Cancel
+- [ ] Purchase Invoice
+- [ ] Balance Sheet / PL
+- [ ] Task List / Gantt / Kanban / Calendar
+- [ ] Email Sending
+- [ ] Files Changed
