@@ -13,6 +13,9 @@ Note:
 2) If server port doesn't changed from 8000, then change it manually in nginx.conf and supervisor.conf
 3) for redis, change redis port in /sites/common_site_config.json and run following command
    bench setup socketio
+
    bench setup redis
+
    service nginx reload
+
    supervisorctl reload
