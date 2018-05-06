@@ -54,4 +54,4 @@ To make a new site under DNS based multitenancy, perform the following steps.
 
 	`sudo service nginx reload`
 
-**Note** : For "DNS based multitenancy", currentsite.txt in `frappe-bench/sites/` should be empty when there are more than 1 sites. For single site, currentsite.txt should have name of that single site.
+**Note** : For "DNS based multitenancy", currentsite.txt in `frappe-bench/sites/` should be empty. 
