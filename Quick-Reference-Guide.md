@@ -14,7 +14,7 @@
 * `bench migrate` Will read JSON files and make changes to the database accordingly
 * `bench set-mariadb-host` set mariaDB Host if you install database on different host
 
-###Config
+### Config
 
 * `bench config` - Change bench configuration
   * `auto_update [on/off]`                   Enable/Disable auto update for bench
@@ -37,7 +37,7 @@
   * `supervisor `  generate config for supervisor
 
 
-###Development
+### Development
 * `bench new-app [app-name]` Creates a new app 
 * `bench get-app [app-name] [repo-link]` - Downloads an app from an online git repository and installs it
 * `bench install-app [app-name]` Installs existing app
@@ -69,7 +69,7 @@
 
 
 
-###Scheduler 
+### Scheduler 
 * `bench enable-scheduler` - Enables Scheduler that will run scheduled tasks
 * `bench doctor` - Get diagnostic info about background workers 
 * `bench show-pending-jobs`- Get pending jobs
