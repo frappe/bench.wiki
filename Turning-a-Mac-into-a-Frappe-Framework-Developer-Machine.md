@@ -62,7 +62,7 @@ After you installed python please add brew's python (not the MacOS native python
 
 8. Mariadb
 
-> `brew install mariadb`
+> `brew install mariadb@10.2`
 
 > `mysql.server start`
 
