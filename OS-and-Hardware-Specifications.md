@@ -12,7 +12,7 @@ You can choose any one of them as per your comfort and expertise.
 
 You can start with any of the following or equivalent specifications from cloud providers.
 
-| No of Sites | Users per site |RAM (in GB)   | Disk Space (in GB)      | Processors |
+| No of Sites | Users per Site |RAM (in GB)   | Disk Space (in GB)      | Processors |
 | :---------: | :------------: | :----------: | :---------------------: | :--------: |
 | 1           | 5 - 10         | 4            | 40                      | 2          |
 | 1           | 10 - 30        | 4            | 40                      | 2          |
