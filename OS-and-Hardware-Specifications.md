@@ -2,9 +2,9 @@
 
 Easy install script supports following operating systems and their respective versions. 
 
+- Ubuntu: 16
 - CentOs: 7
 - Debian: 8, 9
-- Ubuntu: 14, 15, 16
 
 You can choose any one of them as per your comfort and expertise.
 
