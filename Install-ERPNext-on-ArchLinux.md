@@ -2,7 +2,8 @@
 
 ```
 # pacman -Syu
-# pacman -S mariadb redis python2-pip wkhtmltopdf git npm cronie nginx
+# pacman -S mariadb redis python2-pip wkhtmltopdf git npm cronie nginx openssl
+# npm install -g yarn
 
 ```
 
