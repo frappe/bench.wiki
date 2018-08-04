@@ -63,15 +63,12 @@ IMPORTANT NOTES:
    "certbot-auto renew"
 ---
 ### Auto renewal (experimental)
+NB Although deemed to be 'experimental', this worked fine for me with the standard install method today ie Aug 18. Obviously using a non Ubuntu, or non standard server setup is potentially possible to affect the operation of auto-renew
 
 Login as root or a user with superuser privileges, run `crontab -e` and enter:
-
 
     # renew letsencrypt certificates on 1st monday of every month and get an email if it gets executed
     MAILTO="mail@example.com"
     0 0 1-7 * * [ "$(date '+\%a')" = "Mon" ] && sudo service nginx stop && /opt/certbot-auto renew && sudo service nginx start
-
-
-NB Although deemed to be 'experimental', this worked fine for me with the standard install method today ie Aug 18. Obviously using a non Ubuntu, or non standard server setup is potentially possible to affect the operation of auto-renewal
 ---
 If you encounter issue with certificate generation you can raise new topic(under help category) at https://community.letsencrypt.org/
