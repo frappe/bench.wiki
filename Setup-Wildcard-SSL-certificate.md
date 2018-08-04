@@ -25,7 +25,7 @@ J50GNXkhGmKCfn-0LQJcknVGtPEAQ_U_WajcLXgqWqo
 ```
 
 ## Note
-By default, the bench requests certbot to generate the certificate for the wildcard domain as well as for the base domain. Thus the Certbot shares two text reccords.
+By default, the bench requests certbot to generate the certificate for the wildcard domain as well as for the base domain. Thus the Certbot shares two text reccords. You have to add two DNS text records.
 
 You can escape base domain, while generating SSL certificate, using `--exclude-base-domain`
 eg:
@@ -42,4 +42,35 @@ eg:
 dig -t TXT _acme-challenge.erpnext.xyz
 ```
 
+---
+On successful completion of above process, you will see following message from certbot
+IMPORTANT NOTES:
 
+- Congratulations! Your certificate and chain have been saved at:
+
+   /etc/letsencrypt/live/domain.com/fullchain.pem
+
+   Your key file has been saved at:
+
+   /etc/letsencrypt/live/domain.com/privkey.pem
+
+   Your cert will expire on 2018-11-02. To obtain a new or tweaked
+
+   version of this certificate in the future, simply run certbot-auto
+
+   again. To non-interactively renew *all* of your certificates, run
+
+   "certbot-auto renew"
+---
+### Auto renewal (experimental)
+
+Login as root or a user with superuser privileges, run `crontab -e` and enter:
+
+
+    # renew letsencrypt certificates on 1st monday of every month and get an email if it gets executed
+    MAILTO="mail@example.com"
+    0 0 1-7 * * [ "$(date '+\%a')" = "Mon" ] && sudo service nginx stop && /opt/certbot-auto renew && sudo service nginx start
+
+NB Although deemed to be 'experimental', this worked fine for me with the standard install method today ie Aug 18. Obviously using a non Ubuntu, or non standard server setup is potentially possible to affect the operation of auto-renewal
+---
+If you encounter issue with certificate generation you can raise new topic(under help category) at https://community.letsencrypt.org/
