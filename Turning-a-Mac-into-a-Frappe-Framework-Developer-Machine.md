@@ -127,9 +127,9 @@ Update the site to your `/etc/hosts` so you can run it locally. Add the followin
 bench install-app erpnext
 ```
 
-### Enable developer mode in `sites/site1.local/site_config.json`
+### Enable Developer Mode via Site Config
 
-Add `"developer_mode": 1` like this, the rest stays:
+Add `"developer_mode": 1` in your `sites/site1.local/site_config.json` like this, the rest stays:
 
 	{
 	 "db_name": "1bd3e0294d", 
@@ -142,4 +142,3 @@ Add `"developer_mode": 1` like this, the rest stays:
 ### Open your browser and enjoy
 
 Navigate to URL: `http://site1.local:8000/#login`
-
