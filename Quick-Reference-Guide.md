@@ -29,6 +29,7 @@
   * `config     `  overwrite or make config.json
   * `env        `  Setup virtualenv for bench
   * `nginx      `  generate config for nginx
+  * `lets-encrypt [site-name]      `  create and config SSL certificate for site-name
   * `procfile   `  Setup Procfile for bench start
   * `production `  setup bench for production
   * `redis      `  generate config for redis cache
