@@ -26,14 +26,6 @@ MacOS (upto 10.4) comes with Python 2 as the default, so its best to install Pyt
 brew install python3
 ```
 
-Change your default Python to 3 by adding the following to your `~/.bash_profile`
-
-```sh
-alias python='python3'
-alias python2='/usr/bin/python'
-alias pip='pip3'
-```
-
 ### Install MariaDB and Redis
 
 Frappe requires MariaDB as the default database backend and Redis for caching.
@@ -73,20 +65,26 @@ nvm install v10
 #### Set up your development folder, typically in your user folder and clone the bench-repo into it
 
 ```sh
-mkdir Dev
-cd Dev
+mkdir frappe
+cd frappe
 git clone https://github.com/frappe/bench bench-repo
 ```
 
 #### Install the bench-repo:
+
+Create a virtual environment for Bench (Python 3) so that it does not interfere with the default Python install that comes with MacOS
+
+```sh
+virtualenv bench-env --python /usr/local/bin/python3
+source bench-env/bin/activate
+```
+
 
 ```sh
 pip install -e bench-repo
 ```
 
 #### Install the develop branch of frappe-bench
-
-(Using Python3)
 
 ```sh
 bench init frappe-bench --python /usr/local/bin/python3
