@@ -79,12 +79,15 @@ virtualenv bench-env --python /usr/local/bin/python3
 source bench-env/bin/activate
 ```
 
+> Note: You will have to activate `bench-env` everytime you want to use the `bench` command.
+
+Install bench in the environment:
 
 ```sh
 pip install -e bench-repo
 ```
 
-#### Install the develop branch of frappe-bench
+#### Create a new Bench
 
 ```sh
 bench init frappe-bench --python /usr/local/bin/python3
