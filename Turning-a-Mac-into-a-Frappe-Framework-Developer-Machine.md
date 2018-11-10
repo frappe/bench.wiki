@@ -72,22 +72,32 @@ nvm install v10
 
 #### Set up your development folder, typically in your user folder and clone the bench-repo into it
 
-> `mkdir Dev`  
-> `cd Dev`  
-> `git clone https://github.com/frappe/bench bench-repo`  
+```sh
+mkdir Dev
+cd Dev
+git clone https://github.com/frappe/bench bench-repo
+```
 
 #### Install the bench-repo:
 
-> `pip install -e bench-repo`
+```sh
+pip install -e bench-repo
+```
 
 #### Install the develop branch of frappe-bench
 
-> `bench init frappe-bench`  
+(Using Python3)
+
+```sh
+bench init frappe-bench --python /usr/local/bin/python3
+```
 
 #### Change into the frappe-bench folder and install the develop branch of ERPNext
 
-> `cd frappe-bench`  
-> `bench get-app erpnext https://github.com/frappe/erpnext.git`  
+```sh
+cd frappe-bench
+bench get-app erpnext https://github.com/frappe/erpnext.git
+```
 
 #### Open `my.cnf`  make sure to add the required code
 
