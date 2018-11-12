@@ -79,7 +79,18 @@ couple minutes download depending on your internet speed
 bench folder will be created upon success of cloned
 * Installing bench
 
-`$ sudo -H pip install -e bench`
+`$ sudo -H pip install -e bench'
+
+This is **arbitrary** using **sudo with -H flag** will make **bench** usable for every user in the system
+
+if you wish the bench only for the certain user then give command
+
+'$ pip install --user -e bench'
+
+'$ echo "export PATH=$HOME/.local/bin:$PATH" >> ~/.bashrc' 
+
+'$ . ~/.bashrc or source ~/.bashrc'
+
 * Installing Production bench/ Development bench
 
 `$ bench init xxx-bench` 
