@@ -33,17 +33,16 @@ Frappe requires MariaDB as the default database backend and Redis for caching.
 ```sh
 brew install mariadb redis
 ```
+Start MySQL by 
+
+```sh
+mysql.server start
+```
 
 Setup your default MariaDB passwords using the `mysql_secure_installation` utility. Just follow the prompts to set your default root password
 
 ```sh
 mysql_secure_installation
-```
-
-Start MySQL by 
-
-```
-mysql.server start
 ```
 
 ### Installing Node
