@@ -67,6 +67,7 @@
   * `--test` Specific Test
   * `--module` Run a particular module that has tests 
   * `--profile` Runs a Python profiler on the test
+* `bench list-apps` - List apps installed on a site
 
 
 
