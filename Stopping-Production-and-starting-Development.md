@@ -3,7 +3,9 @@ cd frappe-bench
 bench switch-to-develop (Optional : Will change your branches to the "develop" branch)
 rm config/supervisor.conf
 rm config/nginx.conf
-remove 'restart_supervisor_on_update' from common_site_config.json if exists
+````
+Remove 'restart_supervisor_on_update' from common_site_config.json if exists
+````
 sudo service nginx stop
 sudo service supervisor stop
 bench setup procfile
