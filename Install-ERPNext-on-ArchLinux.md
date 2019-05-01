@@ -52,7 +52,7 @@ $ git clone https://github.com/frappe/bench bench-repo
 $ pip2 install --user -e bench-repo # no root required installing as user.
 $ echo "export PATH=$HOME/.local/bin:$PATH" >> ~/.bashrc # add ~/.local/bin to path if not already there.
 $ source ~/.bashrc
-$ npm install yarn
+$ npm install -g yarn
 $ bench init frappe-bench && cd frappe-bench
 $ bench get-app erpnext https://github.com/frappe/erpnext
 $ bench new-site site1.local
