@@ -96,7 +96,7 @@ bench init frappe-bench --python /usr/local/bin/python3
 
 ```sh
 cd frappe-bench
-bench get-app erpnext https://github.com/frappe/erpnext.git
+bench get-app erpnext
 ```
 
 #### Open `my.cnf`  make sure to add the required code
