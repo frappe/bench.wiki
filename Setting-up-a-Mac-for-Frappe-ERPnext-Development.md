@@ -212,11 +212,12 @@ Add the following, then save and close the file:
 
 ### Bench Update
 
-For any major changes to take effect, we need to run `bench update`
+For these and other major changes to take effect, we need to run `bench update`
 
 ```sh	
 $ bench update
 ```
+> TIP: As you develop, you will find `bench update` to be slow and unneeded at times and you can execute faster running commands such as `bench migrate` for updating data structure in frappe development changes and `bench build` for front end and JS file changes.
 
 ## Troubleshooting: Bench Update Errors
 
