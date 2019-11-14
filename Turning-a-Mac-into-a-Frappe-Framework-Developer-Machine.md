@@ -77,7 +77,7 @@ $ nvm install v10
 
 #### Set up your development folder (if you haven't already):
 
-To keep your User folder clean, it is a good practice to create a development folder first:
+To keep your user folder clean, it is a good practice to create a development folder first:
 
 ```sh
 $ mkdir Dev
@@ -145,22 +145,24 @@ default-character-set = utf8mb4
 
 ```
 
-## Start up bench and Install a new site
-
+#### Start up Bench
 Since we are in a development (and not a production) environment we will need to start-up Bench manually:
 
 ```sh
 $ bench start
 ```
 
-## If all goes well, that tab will be taken over running bench. 
+If all goes well, that tab will be taken over running bench. 
 
-## NOTE: DO NOT CLOSE THE TAB RUNNING BENCH MANUALLY. 
-To shut down bench properly, press `ctrl-c`. Closing the tab to try to stop bench may result in bench getting stuck and not starting back up until you restart your computer.
+> NOTE: DO NOT CLOSE THE TAB RUNNING BENCH MANUALLY. 
 
-#### Leave the `Running Bench` tab open and open another Terminal tab `command-t`.
+> To shut down bench properly, press `ctrl-c`. Closing the tab to try to stop bench may result in bench getting stuck and not starting back up until you restart your computer.
 
-#### Install New Site 
+#### Leave the "running-bench" tab open and open a new tab.
+
+> `command-t` on a mac
+
+#### Create a new site 
 With 2 tabs open, one running Bench and our new tab, we will use our new tab to create our new site. From inside our new tab in our `frappe-bench` folder
 
 ```sh
@@ -171,7 +173,7 @@ $ bench new-site site1.local
 
 If you have made a site in the past or you tried and it failed, you may get an error claiming the database already exists:
 
-```sh
+```yml
 bench/apps/frappe/frappe/database/mariadb/setup_db.py”, line 43, in setup_database
    raise Exception(“Database %s already exists” % (db_name,))
 Exception: Database _1bd3e0294da19198 already exists
@@ -191,7 +193,7 @@ $ sudo nano /etc/hosts
 ```
 
 Add the following, then save and close the file:
-```
+```yml
 127.0.0.1 site1.local
 ```
 
@@ -227,19 +229,19 @@ $ bench update
 
 ## Troubleshooting: `bench update` Errors
 
-1. You may see an update issue and need to do a bench update reset command:
+You may see an update issue and need to do a bench update reset command:
 
 ```sh	
 $ bench update --reset
 ```
-2. You may run into an error for Yarn install. Currently, your best option is to designate what branch you are on.
+You may run into an error for Yarn install. Currently, your best option is to designate what branch you are on.
 
 ```sh	
 $ bench switch-to-branch version-12 frappe erpnext
 $ bench update --reset
 ```
 
-3. If you still cannot run `bench update` without errors, chances are there is a rogue untracked file somewhere. Try this:
+If you still cannot run `bench update` without errors, chances are there is a rogue untracked file somewhere. Try this:
 
 ```sh
 $ cd apps/frappe
@@ -248,7 +250,7 @@ $ git status
 
 If you see an untracked file like this:
 
-```sh
+```yml
 Untracked files:
   (use "git add <file>..." to include in what will be committed)
 
