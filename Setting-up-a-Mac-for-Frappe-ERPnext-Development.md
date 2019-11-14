@@ -101,7 +101,7 @@ $ mkdir Dev
 $ cd Dev
 ```
 
-### Create a Frappe dev project folder and download the Bench application
+### Download the Bench Application into your Frappe Folder
 From inside your Dev folder we will create your Frappe project folder and clone the bench-repo into it:
 
 ```sh
@@ -110,23 +110,20 @@ $ cd frappe
 $ git clone https://github.com/frappe/bench bench-repo
 ```
 
-### Create Python 3 Virtual Environment:
+### Create Python 3 Virtual Environment and Install Bench:
 
-Create a virtual environment for Bench (Python 3) so that it does not interfere with the default Python install that comes with MacOS
+Create a virtual environment for Bench (Python 3) so that it does not interfere with the default Python install that comes with MacOS (Python 2.7)
 
 ```sh
 $ virtualenv bench-env --python /usr/local/bin/python3
 $ source bench-env/bin/activate
+$ sudo pip install -e bench-repo
 ```
 
 > Note: You will have to activate `bench-env` every time you want to use the `bench` command.
 
-### Install the Bench App in the Virtual Environment:
-```sh
-$ sudo pip install -e bench-repo
-```
+### Initiate a new Bench Instance
 
-### Initiate a new Bench instance named "frappe-bench"
 We can create different Bench installations to host different versions of the Frappe and ERPnext software. For our first bench, we will name it "frappe-bench".
 
 ```sh
@@ -151,7 +148,7 @@ As Bench starts up, you will see many colorful lines of code, (oooooo!!!!) as yo
 
 > `command-t` on a mac
 
-### Create a New Site with Frappe installed 
+### Create a New Frappe Site
 With 2 tabs open, one running Bench and our new tab, we will use our new tab to create our new site. From inside our new tab in our `frappe-bench` folder
 
 ```sh
@@ -173,6 +170,7 @@ To fix this, we will need to retry the command with the `--force` parameter adde
 ```sh
 $ bench new-site site1.local --force
 ```
+> NOTE: Assuming this is your first site, it is also treated as your "default" site, and we can ignore certain flags that later may become required as you add additional sites. You can also change your default site later if you would like.
 
 ### Download and Install ERPnext
 
@@ -181,7 +179,7 @@ $ bench get-app erpnext
 $ bench install-app erpnext
 ```
 
-### Enable Developer Mode for your New Site
+### Enable Developer Mode
 
 Open up site_config.json and add the developer mode flag:
 
