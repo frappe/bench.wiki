@@ -6,7 +6,7 @@ This works best with a clean setup / install.
 
 ## Install Pre-requisites
 
-### Homebrew
+### Install Homebrew
 
 Any development on a Mac starts with a [Homebrew install](https://brew.sh).
 
@@ -59,71 +59,18 @@ Setup your default MariaDB passwords using the `mysql_secure_installation` utili
 $ mysql_secure_installation
 ```
 
-### Installing Node
+### Install Node
 
 Frappe (version 11) uses Node v10 so you can manage your node installs using the awesome [Node Version Manager (nvm)](https://github.com/creationix/nvm)
 
 ```sh
 $ curl -o- https://raw.githubusercontent.com/creationix/nvm/v0.33.11/install.sh | bash
-```
-
-Then install Node v10
-
-```sh
 $ nvm install v10
 ```
 
 ## Setting up Frappe Bench
 
-#### Set up your development folder (if you haven't already):
-
-To keep your user folder clean, it is a good practice to create a development folder first:
-
-```sh
-$ mkdir Dev
-$ cd Dev
-```
-From inside your Dev folder we will create your Frappe project folder and clone the bench-repo into it:
-
-```sh
-$ mkdir frappe
-$ cd frappe
-$ git clone https://github.com/frappe/bench bench-repo
-```
-
-#### Activate Bench Inside a Python 3 Virtual Environment:
-
-Create a virtual environment for Bench (Python 3) so that it does not interfere with the default Python install that comes with MacOS
-
-```sh
-$ virtualenv bench-env --python /usr/local/bin/python3
-$ source bench-env/bin/activate
-```
-
-> Note: You will have to activate `bench-env` every time you want to use the `bench` command.
-
-Install bench in the environment:
-
-```sh
-$ sudo pip install -e bench-repo
-```
-
-#### Create a new Bench
-
-```sh
-$ bench init frappe-bench --python /usr/local/bin/python3
-```
-
-#### Download ERPnext
-
-Move into the frappe-bench folder and install the develop branch of ERPNext
-
-```sh
-$ cd frappe-bench
-$ bench get-app erpnext
-```
-
-#### Check my.cnf
+### Check my.cnf
 
 Open `my.cnf` and add or make sure there is the following required code. You can use nano or whatever editor is installed like atom.
 
@@ -145,24 +92,66 @@ default-character-set = utf8mb4
 
 ```
 
-#### Start up Bench
-Since we are in a development (and not a production) environment we will need to start-up Bench manually:
+### Create your development folder (if you haven't already):
+
+To keep your user folder clean, it is a good practice to create a development folder first:
+
+```sh
+$ mkdir Dev
+$ cd Dev
+```
+
+### Create a Frappe dev project folder and download the Bench application
+From inside your Dev folder we will create your Frappe project folder and clone the bench-repo into it:
+
+```sh
+$ mkdir frappe
+$ cd frappe
+$ git clone https://github.com/frappe/bench bench-repo
+```
+
+### Create Python 3 Virtual Environment:
+
+Create a virtual environment for Bench (Python 3) so that it does not interfere with the default Python install that comes with MacOS
+
+```sh
+$ virtualenv bench-env --python /usr/local/bin/python3
+$ source bench-env/bin/activate
+```
+
+> Note: You will have to activate `bench-env` every time you want to use the `bench` command.
+
+### Install the Bench App in the Virtual Environment:
+```sh
+$ sudo pip install -e bench-repo
+```
+
+### Initiate a new Bench instance named "frappe-bench"
+We can create different Bench installations to host different versions of the Frappe and ERPnext software. For our first bench, we will name it "frappe-bench".
+
+```sh
+$ bench init frappe-bench --python /usr/local/bin/python3
+$ cd frappe-bench
+```
+
+### Start up Bench
+Since we are in a development (and not a production) environment we will need to start-up and shut-down Bench manually. In a production mode, we would use Nginx and other apps to keep it running at all times:
 
 ```sh
 $ bench start
 ```
 
-If all goes well, that tab will be taken over running bench. 
+As Bench starts up, you will see many colorful lines of code, (oooooo!!!!) as your terminal window becomes a watcher for your running Bench. 
 
-> NOTE: DO NOT CLOSE THE TAB RUNNING BENCH MANUALLY. 
+> NOTE: This tab is now ONLY for your running development instance of Bench. To proceed with the below steps, we will use a new tab. 
 
-> To shut down bench properly, press `ctrl-c`. Closing the tab to try to stop bench may result in bench getting stuck and not starting back up until you restart your computer.
+> NOTE: To shut down Bench, ONLY use `ctrl-c`. DO NOT CLOSE THE TAB RUNNING BENCH MANUALLY as it may cause errors requiring you to restart your computer in order to restart Bench later.
 
-#### Leave the "running-bench" tab open and open a new tab.
+### Open a new Terminal tab.
 
 > `command-t` on a mac
 
-#### Create a new site 
+### Create a New Site with Frappe installed 
 With 2 tabs open, one running Bench and our new tab, we will use our new tab to create our new site. From inside our new tab in our `frappe-bench` folder
 
 ```sh
@@ -185,28 +174,16 @@ To fix this, we will need to retry the command with the `--force` parameter adde
 $ bench new-site site1.local --force
 ```
 
-#### Edit hosts file to enable viewing your new local site in your browser:
-Open your host file `/etc/hosts` and add a link so you can view your site in your local browser.
+### Download and Install ERPnext
 
 ```sh
-$ sudo nano /etc/hosts
-```
-
-Add the following, then save and close the file:
-```yml
-127.0.0.1 site1.local
-```
-
-#### Install ERPnext into your new site:
-Next, let's install ERPnext into our default site (assuming you want ERPnext...)
-
-```sh
+$ bench get-app erpnext
 $ bench install-app erpnext
 ```
 
-#### Enable Developer Mode via Site Config
+### Enable Developer Mode for your New Site
 
-Open up site_config.json and enable the developer mode:
+Open up site_config.json and add the developer mode flag:
 
 ```sh
 $ sudo nano sites/site1.local/site_config.json
@@ -221,13 +198,29 @@ Add `"developer_mode": 1` inside of the brackets and leave the other information
 	}
 ```
 
-Now save and exit that file and run `bench update` for that change to take affect
+Now save and exit that file.
+
+### Edit hosts file 
+To enable viewing your new local site in your browser, edit your host file
+
+```sh
+$ sudo nano /etc/hosts
+```
+
+Add the following, then save and close the file:
+```yml
+127.0.0.1 site1.local
+```
+
+### Bench Update
+
+For any major changes to take effect, we need to run `bench update`
 
 ```sh	
 $ bench update
 ```
 
-## Troubleshooting: `bench update` Errors
+## Troubleshooting: Bench Update Errors
 
 You may see an update issue and need to do a bench update reset command:
 
