@@ -145,21 +145,31 @@ default-character-set = utf8mb4
 
 ```
 
-### Start up bench and Install a new site
+## Start up bench and Install a new site
 
-Since we are in a development environment we will need to start-up Bench:
+Since we are in a development (and not a production) environment we will need to start-up Bench manually:
 
 ```sh
 $ bench start
 ```
 
-If all goes well, leave that tab open and open another Terminal tab `command-t` and create a new site.
+## If all goes well, that tab will be taken over running bench. 
+
+## NOTE: DO NOT CLOSE THE TAB RUNNING BENCH MANUALLY. 
+To shut down bench properly, press `ctrl-c`. Closing the tab to try to stop bench may result in bench getting stuck and not starting back up until you restart your computer.
+
+#### Leave the `Running Bench` tab open and open another Terminal tab `command-t`.
+
+#### Install New Site 
+With 2 tabs open, one running Bench and our new tab, we will use our new tab to create our new site. From inside our new tab in our `frappe-bench` folder
 
 ```sh
 $ bench new-site site1.local
 ```
 
-Troubleshooting: If you have done this in the past, or tried and it failed, you may get an error claiming the database already exists:
+#### Troubleshooting: New Site Errors
+
+If you have made a site in the past or you tried and it failed, you may get an error claiming the database already exists:
 
 ```sh
 bench/apps/frappe/frappe/database/mariadb/setup_db.py”, line 43, in setup_database
@@ -173,25 +183,26 @@ To fix this, we will need to retry the command with the `--force` parameter adde
 $ bench new-site site1.local --force
 ```
 
-### Edit hosts file to view site in your browser
+#### Edit hosts file to enable viewing your new local site in your browser:
 Open your host file `/etc/hosts` and add a link so you can view your site in your local browser.
 
 ```sh
 $ sudo nano /etc/hosts
 ```
 
-Add, then save and close the file:
+Add the following, then save and close the file:
 ```
 127.0.0.1 site1.local
 ```
 
+#### Install ERPnext into your new site:
 Next, let's install ERPnext into our default site (assuming you want ERPnext...)
 
 ```sh
 $ bench install-app erpnext
 ```
 
-### Enable Developer Mode via Site Config
+#### Enable Developer Mode via Site Config
 
 Open up site_config.json and enable the developer mode:
 
@@ -214,19 +225,21 @@ Now save and exit that file and run `bench update` for that change to take affec
 $ bench update
 ```
 
-Troubleshooting: You may see an update issue and need to do a bench update reset command:
+## Troubleshooting: `bench update` Errors
+
+1. You may see an update issue and need to do a bench update reset command:
 
 ```sh	
 $ bench update --reset
 ```
-Troubleshooting: You may run into an error for Yarn install. Currently, your best option is to designate what branch you are on.
+2. You may run into an error for Yarn install. Currently, your best option is to designate what branch you are on.
 
 ```sh	
 $ bench switch-to-branch version-12 frappe erpnext
 $ bench update --reset
 ```
 
-Troubleshooting: If you still cannot run `bench update` without errors, chances are there is a rogue untracked file somewhere. Try this:
+3. If you still cannot run `bench update` without errors, chances are there is a rogue untracked file somewhere. Try this:
 
 ```sh
 $ cd apps/frappe
@@ -243,6 +256,7 @@ Untracked files:
 
 nothing added to commit but untracked files present (use "git add" to track)
 ```
+
 Unfortunately, neither the `bench update --reset` `git reset --hard` or `git stash` commands that they recommend seem to work. So just remove it, and try running `bench update` again:
 
 ```sh
@@ -251,6 +265,6 @@ $ cd ../../
 $ bench update
 ```
 
-### Open your browser and enjoy
+## Open your browser and enjoy
 
 Navigate to URL: `http://site1.local:8000/#login` or `localhost:8000`
