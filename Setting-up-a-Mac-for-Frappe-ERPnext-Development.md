@@ -1,10 +1,26 @@
+> **Note:** If you have already done the below install and got your environment up and running, here are the instructions to remember for "re-starting-up" your development environment after you've shut it down.
+> **[Restart Dev Environment](#restart-dev)**
+
+## Quickscroll to Sections:
+
+#### [Install Pre-requisites](#install)
+#### [Setting up Frappe Bench](#setup)
+#### [Create a New Frappe Site](#create)
+#### [Troubleshooting Install](#trouble)
+#### [Restarting Dev Environment](#restart-dev)
+
+***
+
+
 This short instruction explains how to get your Mac OS X machine to be a development platform for Frappe and ERPNext as well as showing how to install Frappe in Developer Mode.
 
-Attention, this gives you more control about what is happening but is harder than the installer. However this is setting up a development framework rather than a quick test of frappe framework. So if you want to try out ERPNext development maybe consider the vagrant file or the automated setup, if you want a real development machine, consider this tutorial. You are highly recommended to start with a fresh machine here unless you are a mac wizard in which case you won't need this instruction to begin with...
+> This gives you more control about what is happening but is harder than the installer. However this is setting up a development framework rather than a quick test of frappe framework. So if you want to try out ERPNext development maybe consider the vagrant file or the automated setup, if you want a real development machine, consider this tutorial. 
+
+> You are highly recommended to start with a fresh machine here unless you are a mac wizard in which case you won't need this instruction to begin with...
 
 This works best with a clean setup / install.
 
-## Install Pre-requisites
+# <a name="install"></a>Install Pre-requisites
 
 ### Install Homebrew
 
@@ -68,7 +84,7 @@ $ curl -o- https://raw.githubusercontent.com/creationix/nvm/v0.33.11/install.sh 
 $ nvm install v10
 ```
 
-## Setting up Frappe Bench
+# <a name="setup"></a>Setting up Frappe Bench
 
 ### Check my.cnf
 
@@ -94,7 +110,7 @@ default-character-set = utf8mb4
 
 ### Create your development folder (if you haven't already):
 
-To keep your user folder clean, it is a good practice to create a development folder first:
+Optional: To keep your user folder clean, it is a good practice to create a development folder first:
 
 ```sh
 $ mkdir Dev
@@ -120,7 +136,7 @@ $ source bench-env/bin/activate
 $ sudo pip install -e bench-repo
 ```
 
-> Note: You will have to activate `bench-env` every time you want to use the `bench` command.
+> Note: You will have to activate `bench-env` every time you want to use the `bench` command. See [Restarting Dev Environment](#restart-dev)
 
 ### Initiate a new Bench Instance
 
@@ -148,7 +164,7 @@ As Bench starts up, you will see many colorful lines of code, (oooooo!!!!) as yo
 
 > `command-t` on a mac
 
-### Create a New Frappe Site
+# <a name="create"></a>Create a New Frappe Site
 With 2 tabs open, one running Bench and our new tab, we will use our new tab to create our new site. From inside our new tab in our `frappe-bench` folder
 
 ```sh
@@ -219,7 +235,7 @@ $ bench update
 ```
 > TIP: As you develop, you will find `bench update` to be slow and unneeded at times and you can execute faster running commands such as `bench migrate` for updating data structure in frappe development changes and `bench build` for front end and JS file changes.
 
-## Troubleshooting: Bench Update Errors
+# <a name="trouble"></a>Troubleshooting: Bench Update Errors
 
 You may see an update issue and need to do a bench update reset command:
 
@@ -261,4 +277,55 @@ $ bench update
 
 ## Open your browser and enjoy
 
+Navigate to URL: [http://site1.local:8000/#login](http://site1.local:8000/#login) or [http://localhost:8000](http://localhost:8000)
+
+***
+
+
+# <a name="restart-dev"></a>Restarting Dev Environment
+
+Been a while since you were developing or restarted your computer? You will notice bench commands no longer work. Here are the couple steps to get you back up and running:
+
+## Start up Mariadb (mysql)
+
+```sh
+$ mysql.server start
+```
+
+## Launch Bench Environment
+
+From the command line, enter your `dev` folder...
+
+Enter your Frappe project folder:
+
+```sh
+$ cd frappe
+```
+
+Launch the bench environment so bench commands work:
+
+```sh
+$ source bench-env/bin/activate
+```
+
+Enter your project init folder, yours maybe named different than the default:
+
+```sh
+$ cd frappe-bench
+```
+
+Now you can run Bench commands from the frappe-bench folder without problems.
+
+Start up your site:
+
+```sh
+$ bench start
+```
+
+Open another tab or window to run follow up bench commands, and remember to close Bench down properly from the Bench verbose running tab with `ctrl+c` command.
+
+Open your browser and enjoy:
+
 Navigate to URL: `http://site1.local:8000/#login` or `localhost:8000`
+
+
