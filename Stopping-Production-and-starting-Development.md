@@ -10,4 +10,10 @@ sudo service nginx stop
 sudo service supervisor stop
 bench setup procfile
 bench start
+````
+
+To serve a specific site in multi-site environment, set it as default site## 
+```
+bench use <site_name>
+bench start
 ```
