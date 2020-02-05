@@ -72,7 +72,7 @@ $ mysql.server start
 Setup your default MariaDB passwords using the `mysql_secure_installation` utility. Just follow the prompts to set your default root password
 
 ```sh
-$ mysql_secure_installation
+$ sudo mysql_secure_installation
 ```
 
 ### Install Node
