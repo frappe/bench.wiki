@@ -27,7 +27,7 @@ This works best with a clean setup / install.
 Any development on a Mac starts with a [Homebrew install](https://brew.sh).
 
 ```sh
-$ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+/usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 ```
 
 (check the brew.sh homepage for the latest script). Homebrew will also install `XCode Command Line Tools`. If you are unable to install it via the homebrew script, you can download command line tools from the Apple Developer Website
@@ -39,7 +39,7 @@ $ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/inst
 MacOS (upto 10.4) comes with Python 2 as the default, so its best to install Python 3, which is the latest and greatest python
 
 ```sh
-$ brew install python3
+brew install python3
 ```
 
 Troubleshooting: Homebrew Error and Installation of Python 3
@@ -47,13 +47,13 @@ Troubleshooting: Homebrew Error and Installation of Python 3
 Depending on if you had installed either Homebrew or Python in the past you may be missing a few folders. You'll need to create them and set their permissions.
 
 ```sh
-$ sudo mkdir -p /usr/local/Frameworks /usr/local/sbin
-$ sudo chown -R $(whoami) /usr/local/Frameworks /usr/local/sbin
+sudo mkdir -p /usr/local/Frameworks /usr/local/sbin
+sudo chown -R $(whoami) /usr/local/Frameworks /usr/local/sbin
 ```
 Even though Python 3 may be installed, you may also need to link it properly.
 
 ```sh
-$ brew link python3
+brew link python3
 ```
 
 ### Install MariaDB and Redis
@@ -61,18 +61,18 @@ $ brew link python3
 Frappe requires MariaDB as the default database backend and Redis for caching.
 
 ```sh
-$ brew install mariadb redis
+brew install mariadb redis
 ```
 Start MySQL by 
 
 ```sh
-$ mysql.server start
+mysql.server start
 ```
 
 Setup your default MariaDB passwords using the `mysql_secure_installation` utility. Just follow the prompts to set your default root password
 
 ```sh
-$ sudo mysql_secure_installation
+sudo mysql_secure_installation
 ```
 
 ### Install Node
@@ -80,8 +80,8 @@ $ sudo mysql_secure_installation
 Frappe (version 11) uses Node v10 so you can manage your node installs using the awesome [Node Version Manager (nvm)](https://github.com/creationix/nvm)
 
 ```sh
-$ curl -o- https://raw.githubusercontent.com/creationix/nvm/v0.33.11/install.sh | bash
-$ nvm install v10
+curl -o- https://raw.githubusercontent.com/creationix/nvm/v0.33.11/install.sh | bash
+nvm install v10 (or greater)
 ```
 
 # <a name="setup"></a>Setting up Frappe Bench
@@ -91,7 +91,7 @@ $ nvm install v10
 Open `my.cnf` and add or make sure there is the following required code. You can use nano or whatever editor is installed like atom.
 
 ```sh
-$ nano /usr/local/etc/my.cnf 
+nano /usr/local/etc/my.cnf 
 ```
 
 Required code:
@@ -113,17 +113,17 @@ default-character-set = utf8mb4
 Optional: To keep your user folder clean, it is a good practice to create a development folder first:
 
 ```sh
-$ mkdir Dev
-$ cd Dev
+mkdir Dev
+cd Dev
 ```
 
 ### Download the Bench Application into your Frappe Folder
 From inside your Dev folder we will create your Frappe project folder and clone the bench-repo into it:
 
 ```sh
-$ mkdir frappe
-$ cd frappe
-$ git clone https://github.com/frappe/bench bench-repo
+mkdir frappe
+cd frappe
+git clone https://github.com/frappe/bench bench-repo
 ```
 
 ### Create Python 3 Virtual Environment and Install Bench:
@@ -131,9 +131,9 @@ $ git clone https://github.com/frappe/bench bench-repo
 Create a virtual environment for Bench (Python 3) so that it does not interfere with the default Python install that comes with MacOS (Python 2.7)
 
 ```sh
-$ virtualenv bench-env --python /usr/local/bin/python3
-$ source bench-env/bin/activate
-$ sudo pip install -e bench-repo
+virtualenv bench-env --python /usr/local/bin/python3
+source bench-env/bin/activate
+sudo pip install -e bench-repo
 ```
 
 > Note: You will have to activate `bench-env` every time you want to use the `bench` command. See [Restarting Dev Environment](#restart-dev)
@@ -143,15 +143,15 @@ $ sudo pip install -e bench-repo
 We can create different Bench installations to host different versions of the Frappe and ERPnext software. For our first bench, we will name it "frappe-bench".
 
 ```sh
-$ bench init frappe-bench --python /usr/local/bin/python3
-$ cd frappe-bench
+bench init frappe-bench --python /usr/local/bin/python3
+cd frappe-bench
 ```
 
 ### Start up Bench
 Since we are in a development (and not a production) environment we will need to start-up and shut-down Bench manually. In a production mode, we would use Nginx and other apps to keep it running at all times:
 
 ```sh
-$ bench start
+bench start
 ```
 
 As Bench starts up, you will see many colorful lines of code, (oooooo!!!!) as your terminal window becomes a watcher for your running Bench. 
@@ -168,7 +168,7 @@ As Bench starts up, you will see many colorful lines of code, (oooooo!!!!) as yo
 With 2 tabs open, one running Bench and our new tab, we will use our new tab to create our new site. From inside our new tab in our `frappe-bench` folder
 
 ```sh
-$ bench new-site site1.local
+bench new-site site1.local
 ```
 
 #### Troubleshooting: New Site Errors
@@ -184,15 +184,15 @@ Exception: Database _1bd3e0294da19198 already exists
 To fix this, we will need to retry the command with the `--force` parameter added:
 
 ```sh
-$ bench new-site site1.local --force
+bench new-site site1.local --force
 ```
 > NOTE: Assuming this is your first site, it is also treated as your "default" site, and we can ignore certain flags that later may become required as you add additional sites. You can also change your default site later if you would like.
 
 ### Download and Install ERPnext
 
 ```sh
-$ bench get-app erpnext
-$ bench install-app erpnext
+bench get-app erpnext
+bench install-app erpnext
 ```
 
 ### Enable Developer Mode
@@ -200,7 +200,7 @@ $ bench install-app erpnext
 Open up site_config.json and add the developer mode flag:
 
 ```sh
-$ sudo nano sites/site1.local/site_config.json
+sudo nano sites/site1.local/site_config.json
 ```
 
 Add `"developer_mode": 1` inside of the brackets and leave the other information alone. Take care to make sure your commas are in the right place and there is no trailing comma on your last entry. Here is an example of what the contents of the file should look something like this (DO NOT change your db_name or db_password):
@@ -218,7 +218,7 @@ Now save and exit that file.
 To enable viewing your new local site in your browser, edit your host file
 
 ```sh
-$ sudo nano /etc/hosts
+sudo nano /etc/hosts
 ```
 
 Add the following, then save and close the file:
@@ -231,7 +231,7 @@ Add the following, then save and close the file:
 For these and other major changes to take effect, we need to run `bench update`
 
 ```sh	
-$ bench update
+bench update
 ```
 > TIP: As you develop, you will find `bench update` to be slow and unneeded at times and you can execute faster running commands such as `bench migrate` for updating data structure in frappe development changes and `bench build` for front end and JS file changes.
 
@@ -240,20 +240,20 @@ $ bench update
 You may see an update issue and need to do a bench update reset command:
 
 ```sh	
-$ bench update --reset
+bench update --reset
 ```
 You may run into an error for Yarn install. Currently, your best option is to designate what branch you are on.
 
 ```sh	
-$ bench switch-to-branch version-12 frappe erpnext
-$ bench update --reset
+bench switch-to-branch version-12 frappe erpnext
+bench update --reset
 ```
 
 If you still cannot run `bench update` without errors, chances are there is a rogue untracked file somewhere. Try this:
 
 ```sh
-$ cd apps/frappe
-$ git status
+cd apps/frappe
+git status
 ```
 
 If you see an untracked file like this:
@@ -270,9 +270,9 @@ nothing added to commit but untracked files present (use "git add" to track)
 Unfortunately, neither the `bench update --reset` `git reset --hard` or `git stash` commands that they recommend seem to work. So just remove it, and try running `bench update` again:
 
 ```sh
-$ rm patches.txt
-$ cd ../../
-$ bench update
+rm patches.txt
+cd ../../
+bench update
 ```
 
 ## Open your browser and enjoy
@@ -289,7 +289,7 @@ Been a while since you were developing or restarted your computer? You will noti
 ## Start up Mariadb (mysql)
 
 ```sh
-$ mysql.server start
+mysql.server start
 ```
 
 ## Launch Bench Environment
@@ -299,19 +299,19 @@ From the command line, enter your `dev` folder...
 Enter your Frappe project folder:
 
 ```sh
-$ cd frappe
+cd frappe
 ```
 
 Launch the bench environment so bench commands work:
 
 ```sh
-$ source bench-env/bin/activate
+source bench-env/bin/activate
 ```
 
 Enter your project init folder, yours maybe named different than the default:
 
 ```sh
-$ cd frappe-bench
+cd frappe-bench
 ```
 
 Now you can run Bench commands from the frappe-bench folder without problems.
@@ -319,7 +319,7 @@ Now you can run Bench commands from the frappe-bench folder without problems.
 Start up your site:
 
 ```sh
-$ bench start
+bench start
 ```
 
 Open another tab or window to run follow up bench commands, and remember to close Bench down properly from the Bench verbose running tab with `ctrl+c` command.
