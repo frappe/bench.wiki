@@ -126,7 +126,7 @@ cd frappe
 git clone https://github.com/frappe/bench bench-repo
 ```
 
-### Create Python 3 Virtual Environment and Install Bench:
+### Create Python 3 Virtual Environment and Install Bench (Optional):
 
 Create a virtual environment for Bench (Python 3) so that it does not interfere with the default Python install that comes with MacOS (Python 2.7)
 
