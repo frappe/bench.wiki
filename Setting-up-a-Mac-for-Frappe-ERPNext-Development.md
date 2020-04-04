@@ -188,6 +188,23 @@ bench new-site site1.local --force
 ```
 > NOTE: Assuming this is your first site, it is also treated as your "default" site, and we can ignore certain flags that later may become required as you add additional sites. You can also change your default site later if you would like.
 
+You may also get this error:
+```
+ERROR 1171 (42000) at line 232: All parts of a PRIMARY KEY must be NOT NULL; if you need NULL in a key, use UNIQUE instead
+```
+
+The solution is to update the query per this post: https://discuss.erpnext.com/t/solved-all-parts-of-a-primary-key-must-be-not-null-on-mysql-5-7/52886/3. The steps are:
+* Edit frappe-bench/apps/frappe/frappe/database/mariadb/framework_mariadb.sql
+* Update the query as follows
+```
+CREATE TABLE `tabSeries` (
+  `name` varchar(100),
+  `current` int(10) NOT NULL DEFAULT 0,
+  PRIMARY KEY(`name`)
+) ENGINE=InnoDB ROW_FORMAT=COMPRESSED CHARACTER SET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+```
+Note that the *DEFAULT NULL* suffix to the `name` field is deleted.
+
 ### Download and Install ERPnext
 
 ```sh
