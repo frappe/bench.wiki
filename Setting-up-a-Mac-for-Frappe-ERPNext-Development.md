@@ -154,7 +154,9 @@ Since we are in a development (and not a production) environment we will need to
 bench start
 ```
 
-As Bench starts up, you will see many colorful lines of code, (oooooo!!!!) as your terminal window becomes a watcher for your running Bench. 
+As Bench starts up, you will see many colorful lines of code, (oooooo!!!!) as your terminal window becomes a watcher for your running Bench.
+
+Note that bench start starts all the processes that might need to be interacted with by other services, and it's a background watcher task. This means you may think it's "stuck" and waiting for next steps, but it's probably just waiting for you to interact with the browser, or for any process to start. Subsequent commands, such as `bench update` require `bench start` to be running.
 
 > NOTE: This tab is now ONLY for your running development instance of Bench. To proceed with the below steps, we will use a new tab. 
 
@@ -204,6 +206,8 @@ CREATE TABLE `tabSeries` (
 ) ENGINE=InnoDB ROW_FORMAT=COMPRESSED CHARACTER SET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 ```
 Note that the *DEFAULT NULL* suffix to the `name` field is deleted.
+
+Note also, that this is fixed in a newer release of frappe, so you may not get this issue if you did a `bench update`.
 
 ### Download and Install ERPnext
 
@@ -296,6 +300,8 @@ bench update
 
 Navigate to URL: [http://site1.local:8000/#login](http://site1.local:8000/#login) or [http://localhost:8000](http://localhost:8000)
 
+You may get errors in your browser if you go to http://localhost:8000 since frappe generally looks for the site-name to match the one configured in your hosts file. So use http://site1.local:8000 if you see any issues. 
+
 ***
 
 
@@ -306,7 +312,7 @@ Been a while since you were developing or restarted your computer? You will noti
 ## Start up Mariadb (mysql)
 
 ```sh
-mysql.server start
+mysql.server start # brew services start mysql in recent homebrew systems
 ```
 
 ## Launch Bench Environment
@@ -343,6 +349,8 @@ Open another tab or window to run follow up bench commands, and remember to clos
 
 Open your browser and enjoy:
 
-Navigate to URL: `http://site1.local:8000/#login` or `localhost:8000`
+Navigate to URL: `http://site1.local:8000/#login`.
+
+
 
 
