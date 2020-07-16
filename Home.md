@@ -39,7 +39,7 @@
 
 [SSL certificates from Let's Encrypt Setup](https://github.com/frappe/bench/wiki/Setting-up-SSL-certificates-from-Let's-Encrypt-for-sites)
 
-[Wildcard SSL Certificate Setup](https://github.com/frappe/bench/wiki/Setup-Wildcard-SSL-certificate)
+[Wildcard SSL Certificate Setup](https://github.com/frappe/bench/wiki/Setup-LetsEncrypt-Wildcard-SSL-certificate)
 
 
 [Regenerate Production Config Files](https://github.com/frappe/bench/wiki/Regenerate-Production-Config-Files-(ERPNext))
