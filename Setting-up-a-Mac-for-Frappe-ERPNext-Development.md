@@ -84,6 +84,12 @@ curl -o- https://raw.githubusercontent.com/creationix/nvm/v0.33.11/install.sh | 
 nvm install v10 (or greater)
 ```
 
+### Install Yarn
+
+```sh
+brew install yarn
+```
+
 # <a name="setup"></a>Setting up Frappe Bench
 
 ### Check my.cnf
