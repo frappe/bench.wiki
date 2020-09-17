@@ -39,7 +39,7 @@ Any development on a Mac starts with a [Homebrew install](https://brew.sh).
 MacOS (upto 10.4) comes with Python 2 as the default, so its best to install Python 3, which is the latest and greatest python
 
 ```sh
-brew install python3
+brew install python
 ```
 
 Troubleshooting: Homebrew Error and Installation of Python 3
@@ -53,7 +53,7 @@ sudo chown -R $(whoami) /usr/local/Frameworks /usr/local/sbin
 Even though Python 3 may be installed, you may also need to link it properly.
 
 ```sh
-brew link python3
+brew link python
 ```
 
 ### Install MariaDB and Redis
@@ -129,6 +129,11 @@ git clone https://github.com/frappe/bench bench-repo
 ### Create Python 3 Virtual Environment and Install Bench (Optional):
 
 Create a virtual environment for Bench (Python 3) so that it does not interfere with the default Python install that comes with MacOS (Python 2.7)
+
+If you don't have virtualenv installed do so by running
+```sh
+pip3 install virtualenv
+```
 
 ```sh
 virtualenv bench-env --python /usr/local/bin/python3
