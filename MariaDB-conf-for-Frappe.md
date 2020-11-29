@@ -27,3 +27,5 @@ default-character-set = utf8mb4
 ```
 
 Restart MariaDB
+
+More about mariadb config from ansible playbook - https://github.com/frappe/bench/blob/develop/bench/playbooks/roles/mariadb/files/mariadb_config.cnf
