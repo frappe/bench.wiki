@@ -5,7 +5,7 @@
 
 [Frappe Tutorials](https://frappe.io/docs/user/en/tutorial)
 
-[ERPnext Manual](https://erpnext.com/docs/user/manual/en)
+[ERPNext Manual](https://erpnext.com/docs/user/manual/en)
 
 ## Bench Command Line Reference:
 [Bench Commands](https://github.com/frappe/bench/wiki/Quick-Reference-Guide)
