@@ -142,7 +142,7 @@ pip3 install virtualenv
 ```
 
 ```sh
-virtualenv bench-env --python /usr/local/bin/python3
+python3 -m venv bench-env
 source bench-env/bin/activate
 sudo pip install -e bench-repo
 ```
