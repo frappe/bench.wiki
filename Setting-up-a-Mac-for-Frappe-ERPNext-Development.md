@@ -123,13 +123,11 @@ mkdir Dev
 cd Dev
 ```
 
-### Download the Bench Application into your Frappe Folder
-From inside your Dev folder we will create your Frappe project folder and clone the bench-repo into it:
+### Install Bench CLI 
+Install bench via pip3. 
 
 ```sh
-mkdir frappe
-cd frappe
-git clone https://github.com/frappe/bench bench-repo
+pip3 install frappe-bench
 ```
 
 ### Create Python 3 Virtual Environment and Install Bench (Optional):
@@ -151,7 +149,7 @@ sudo pip install -e bench-repo
 
 ### Initiate a new Bench Instance
 
-We can create different Bench installations to host different versions of the Frappe and ERPnext software. For our first bench, we will name it "frappe-bench".
+We can create different Bench installations to host different versions of the Frappe and ERPnext software. For our first bench, we will name it "frappe-bench". Note: you may run into errors with a package called `psycopg2`. Refer to the [following discussion](https://stackoverflow.com/questions/33866695/install-psycopg2-on-mac-osx-10-9-5) for a solution.
 
 ```sh
 bench init frappe-bench --python /usr/local/bin/python3
