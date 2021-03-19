@@ -220,10 +220,10 @@ Note also, that this is fixed in a newer release of frappe, so you may not get t
 
 ### Download and Install ERPnext
 
-```sh
-bench get-app erpnext
-bench --site site1.local install-app erpnext
-```
+`bench get-app erpnext`
+`bench install-app erpnext` will install ERPnext on the bench, meaning all sites will have access ERPnext apps. 
+`bench --site site1.local install-app erpnext` only install it for a particular site. 
+
 
 ### Enable Developer Mode
 
