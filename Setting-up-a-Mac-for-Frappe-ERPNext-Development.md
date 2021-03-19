@@ -94,7 +94,7 @@ brew install yarn
 
 ### Check my.cnf
 
-Open `my.cnf` and add or make sure there is the following required code. You can use nano or whatever editor is installed like atom.
+Open `my.cnf` and add or make sure there is the following required code. You can use nano or whatever editor is installed like atom. Note: the following path may not necessarily be where your my.cnf file is. Type `mariadb --help' to find where yours is located.
 
 ```sh
 nano /usr/local/etc/my.cnf 
