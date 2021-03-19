@@ -167,7 +167,7 @@ bench start
 
 As Bench starts up, you will see many colorful lines of code, (oooooo!!!!) as your terminal window becomes a watcher for your running Bench.
 
-Note that bench start starts all the processes that might need to be interacted with by other services, and it's a background watcher task. This means you may think it's "stuck" and waiting for next steps, but it's probably just waiting for you to interact with the browser, or for any process to start. Subsequent commands, such as `bench update` require `bench start` to be running.
+Note that `bench start` starts all the processes that might need to be interacted with by other services, and it's a background watcher task. This means you may think it's "stuck" and waiting for next steps, but it's probably just waiting for you to interact with the browser, or for any process to start. Subsequent commands, such as `bench update` require `bench start` to be running.
 
 > NOTE: This tab is now ONLY for your running development instance of Bench. To proceed with the below steps, we will use a new tab. 
 
