@@ -222,7 +222,7 @@ Note also, that this is fixed in a newer release of frappe, so you may not get t
 
 ```sh
 bench get-app erpnext
-bench --site site1.local install-app custom_app
+bench --site site1.local install-app erpnext
 ```
 
 ### Enable Developer Mode
