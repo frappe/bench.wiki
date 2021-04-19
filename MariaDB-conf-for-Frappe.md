@@ -1,4 +1,8 @@
-Create a file `/etc/my.cnf.d/frappe.cnf` and add
+More about mariadb config from ansible playbook - 
+
+Latest Config here: https://github.com/frappe/bench/blob/develop/bench/playbooks/roles/mariadb/files/mariadb_config.cnf
+
+Create a file `/etc/my.cnf.d/frappe.cnf` or `/etc/mysql/mariadb.conf.d/frappe.cnf` and add
 
 For MariaDB <= 10.2
 
@@ -27,5 +31,3 @@ default-character-set = utf8mb4
 ```
 
 Restart MariaDB
-
-More about mariadb config from ansible playbook - https://github.com/frappe/bench/blob/develop/bench/playbooks/roles/mariadb/files/mariadb_config.cnf
