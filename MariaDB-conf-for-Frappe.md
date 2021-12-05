@@ -30,4 +30,8 @@ collation-server = utf8mb4_unicode_ci
 default-character-set = utf8mb4
 ```
 
+For MariaDB >= 10.6
+
+https://discuss.erpnext.com/t/table-tabdefaultvalue-missing-error-when-creating-new-site/78019/10
+
 Restart MariaDB
